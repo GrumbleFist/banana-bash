@@ -159,10 +159,21 @@ class Game {
     }
     
     setupStage1() {
-        // Add spike pits (keep large)
-        this.spikes.push({ x: 200, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 400, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 600, y: this.height - 40, width: 40, height: 20 });
+        // Add three sets of 3 spikes each, spread across the map
+        // First set of 3 spikes (early in level)
+        this.spikes.push({ x: 150, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 190, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 230, y: this.height - 40, width: 40, height: 20 });
+        
+        // Second set of 3 spikes (middle of level)
+        this.spikes.push({ x: 350, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 390, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 430, y: this.height - 40, width: 40, height: 20 });
+        
+        // Third set of 3 spikes (near the end)
+        this.spikes.push({ x: 550, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 590, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 630, y: this.height - 40, width: 40, height: 20 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
