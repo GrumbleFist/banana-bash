@@ -47,6 +47,14 @@ class Game {
         
         // Input handling
         this.keys = {};
+        this.touchControls = {
+            joystickActive: false,
+            joystickX: 0,
+            joystickY: 0,
+            joystickCenterX: 0,
+            joystickCenterY: 0,
+            jumpPressed: false
+        };
         this.setupInput();
         
         // Game loop
@@ -92,12 +100,123 @@ class Game {
     }
     
     setupInput() {
+        // Keyboard input
         document.addEventListener('keydown', (e) => {
             this.keys[e.code] = true;
         });
         
         document.addEventListener('keyup', (e) => {
             this.keys[e.code] = false;
+        });
+        
+        // Touch input for mobile
+        this.setupTouchControls();
+    }
+    
+    setupTouchControls() {
+        const joystick = document.getElementById('virtualJoystick');
+        const joystickKnob = document.getElementById('joystickKnob');
+        const jumpButton = document.getElementById('jumpButton');
+        
+        if (!joystick || !joystickKnob || !jumpButton) return;
+        
+        // Get joystick center position
+        const joystickRect = joystick.getBoundingClientRect();
+        this.touchControls.joystickCenterX = joystickRect.left + joystickRect.width / 2;
+        this.touchControls.joystickCenterY = joystickRect.top + joystickRect.height / 2;
+        
+        // Joystick touch events
+        joystick.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            this.touchControls.joystickActive = true;
+        });
+        
+        joystick.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (!this.touchControls.joystickActive) return;
+            
+            const touch = e.touches[0];
+            const deltaX = touch.clientX - this.touchControls.joystickCenterX;
+            const deltaY = touch.clientY - this.touchControls.joystickCenterY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            const maxDistance = 35; // Half of joystick radius
+            
+            if (distance <= maxDistance) {
+                this.touchControls.joystickX = deltaX;
+                this.touchControls.joystickY = deltaY;
+            } else {
+                // Clamp to joystick boundary
+                const angle = Math.atan2(deltaY, deltaX);
+                this.touchControls.joystickX = Math.cos(angle) * maxDistance;
+                this.touchControls.joystickY = Math.sin(angle) * maxDistance;
+            }
+            
+            // Update knob position
+            joystickKnob.style.transform = `translate(calc(-50% + ${this.touchControls.joystickX}px), calc(-50% + ${this.touchControls.joystickY}px))`;
+        });
+        
+        joystick.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            this.touchControls.joystickActive = false;
+            this.touchControls.joystickX = 0;
+            this.touchControls.joystickY = 0;
+            joystickKnob.style.transform = 'translate(-50%, -50%)';
+        });
+        
+        // Jump button events
+        jumpButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            this.touchControls.jumpPressed = true;
+        });
+        
+        jumpButton.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            this.touchControls.jumpPressed = false;
+        });
+        
+        // Mouse events for desktop testing
+        joystick.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            this.touchControls.joystickActive = true;
+        });
+        
+        joystick.addEventListener('mousemove', (e) => {
+            e.preventDefault();
+            if (!this.touchControls.joystickActive) return;
+            
+            const deltaX = e.clientX - this.touchControls.joystickCenterX;
+            const deltaY = e.clientY - this.touchControls.joystickCenterY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            const maxDistance = 35;
+            
+            if (distance <= maxDistance) {
+                this.touchControls.joystickX = deltaX;
+                this.touchControls.joystickY = deltaY;
+            } else {
+                const angle = Math.atan2(deltaY, deltaX);
+                this.touchControls.joystickX = Math.cos(angle) * maxDistance;
+                this.touchControls.joystickY = Math.sin(angle) * maxDistance;
+            }
+            
+            joystickKnob.style.transform = `translate(calc(-50% + ${this.touchControls.joystickX}px), calc(-50% + ${this.touchControls.joystickY}px))`;
+        });
+        
+        joystick.addEventListener('mouseup', (e) => {
+            e.preventDefault();
+            this.touchControls.joystickActive = false;
+            this.touchControls.joystickX = 0;
+            this.touchControls.joystickY = 0;
+            joystickKnob.style.transform = 'translate(-50%, -50%)';
+        });
+        
+        jumpButton.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            this.touchControls.jumpPressed = true;
+        });
+        
+        jumpButton.addEventListener('mouseup', (e) => {
+            e.preventDefault();
+            this.touchControls.jumpPressed = false;
         });
     }
     
@@ -449,16 +568,35 @@ class Game {
             }
         }
         
-        // Handle input
-        if (this.keys['KeyA'] || this.keys['ArrowLeft']) {
+        // Handle input - Keyboard and Touch
+        let leftPressed = this.keys['KeyA'] || this.keys['ArrowLeft'];
+        let rightPressed = this.keys['KeyD'] || this.keys['ArrowRight'];
+        let jumpPressed = this.keys['KeyW'] || this.keys['ArrowUp'] || this.keys['Space'];
+        
+        // Touch controls
+        if (this.touchControls.joystickActive) {
+            const joystickThreshold = 10; // Minimum movement to register
+            if (this.touchControls.joystickX < -joystickThreshold) {
+                leftPressed = true;
+            } else if (this.touchControls.joystickX > joystickThreshold) {
+                rightPressed = true;
+            }
+        }
+        
+        if (this.touchControls.jumpPressed) {
+            jumpPressed = true;
+        }
+        
+        // Apply movement
+        if (leftPressed) {
             this.monkey.velocityX = -this.monkey.speed;
-        } else if (this.keys['KeyD'] || this.keys['ArrowRight']) {
+        } else if (rightPressed) {
             this.monkey.velocityX = this.monkey.speed;
         } else {
             this.monkey.velocityX = 0;
         }
         
-        if ((this.keys['KeyW'] || this.keys['ArrowUp'] || this.keys['Space']) && this.monkey.onGround) {
+        if (jumpPressed && this.monkey.onGround) {
             this.monkey.velocityY = -this.monkey.jumpPower;
             this.monkey.onGround = false;
         }
@@ -1093,7 +1231,7 @@ class Game {
         this.lastTime = currentTime;
         
         // Handle menu input
-        if (this.gameState === 'menu' && this.keys['Space']) {
+        if (this.gameState === 'menu' && (this.keys['Space'] || this.touchControls.jumpPressed)) {
             this.gameState = this.testMode ? 'levelSelect' : 'playing';
             if (!this.testMode) {
                 this.currentStage = 1;
@@ -1103,6 +1241,7 @@ class Game {
             }
             // Clear the space key to prevent multiple triggers
             this.keys['Space'] = false;
+            this.touchControls.jumpPressed = false;
         }
         
         // Handle level selection input
@@ -1129,13 +1268,14 @@ class Game {
         }
         
         // Handle game over/victory input
-        if ((this.gameState === 'gameOver' || this.gameState === 'victory') && this.keys['Space']) {
+        if ((this.gameState === 'gameOver' || this.gameState === 'victory') && (this.keys['Space'] || this.touchControls.jumpPressed)) {
             this.gameState = this.testMode ? 'levelSelect' : 'menu';
             this.currentStage = 1;
             this.monkey.health = this.monkey.maxHealth;
             this.monkey.lives = this.monkey.maxLives;
             // Clear the space key to prevent multiple triggers
             this.keys['Space'] = false;
+            this.touchControls.jumpPressed = false;
         }
         
         this.update(deltaTime);
