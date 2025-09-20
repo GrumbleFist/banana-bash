@@ -7,9 +7,10 @@ class Game {
         this.height = this.canvas.height;
         
         // Game state
-        this.gameState = 'loading'; // loading, menu, playing, gameOver, victory
+        this.gameState = 'loading'; // loading, menu, levelSelect, playing, gameOver, victory
         this.currentStage = 1;
         this.maxStages = 3;
+        this.testMode = true; // Set to false for final release
         
         // Image assets
         this.images = {};
@@ -97,9 +98,16 @@ class Game {
     }
     
     init() {
-        this.gameState = 'menu';
+        this.gameState = this.testMode ? 'levelSelect' : 'menu';
         this.setupStage(this.currentStage);
         this.gameLoop(0);
+    }
+    
+    startLevel() {
+        this.gameState = 'playing';
+        this.monkey.health = this.monkey.maxHealth;
+        this.monkey.lives = this.monkey.maxLives;
+        this.setupStage(this.currentStage);
     }
     
     setupStage(stage) {
@@ -470,6 +478,8 @@ class Game {
             this.renderLoading();
         } else if (this.gameState === 'menu') {
             this.renderMenu();
+        } else if (this.gameState === 'levelSelect') {
+            this.renderLevelSelect();
         } else if (this.gameState === 'playing') {
             this.renderGame();
         } else if (this.gameState === 'gameOver') {
@@ -528,6 +538,46 @@ class Game {
             this.ctx.fillRect(this.width / 2 - 20, 300, 40, 40);
             this.ctx.fillStyle = '#FFD700';
             this.ctx.fillRect(this.width / 2 - 15, 305, 10, 10);
+        }
+    }
+    
+    renderLevelSelect() {
+        this.ctx.fillStyle = '#8B4513';
+        this.ctx.font = '36px Arial';
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText('TEST MODE - SELECT LEVEL', this.width / 2, 100);
+        
+        this.ctx.font = '20px Arial';
+        this.ctx.fillText('Press 1, 2, or 3 to select a level', this.width / 2, 140);
+        this.ctx.fillText('Press ESC to return to menu', this.width / 2, 170);
+        
+        // Draw level options
+        const levelInfo = [
+            { num: 1, name: 'Eagle\'s Domain', enemy: 'Eagle', desc: 'Flying enemy with egg attacks' },
+            { num: 2, name: 'Snake\'s Lair', enemy: 'Snakes', desc: 'Platform enemies with collectibles' },
+            { num: 3, name: 'Crocodile\'s Swamp', enemy: 'Crocodiles', desc: 'Multiple enemies, maximum difficulty' }
+        ];
+        
+        levelInfo.forEach((level, index) => {
+            const y = 220 + index * 50;
+            
+            // Level number
+            this.ctx.fillStyle = '#8B4513';
+            this.ctx.font = '24px Arial';
+            this.ctx.fillText(`${level.num}. ${level.name}`, this.width / 2, y);
+            
+            // Level description
+            this.ctx.fillStyle = '#654321';
+            this.ctx.font = '16px Arial';
+            this.ctx.fillText(`${level.enemy} - ${level.desc}`, this.width / 2, y + 25);
+        });
+        
+        // Draw monkey
+        if (this.images.monkey) {
+            this.ctx.drawImage(this.images.monkey, this.width / 2 - 20, 350, 40, 40);
+        } else {
+            this.ctx.fillStyle = '#8B4513';
+            this.ctx.fillRect(this.width / 2 - 20, 350, 40, 40);
         }
     }
     
@@ -677,7 +727,11 @@ class Game {
         this.ctx.fillText('The monkey failed to recover the bananas!', this.width / 2, 200);
         
         this.ctx.font = '20px Arial';
-        this.ctx.fillText('Press SPACE to restart', this.width / 2, 250);
+        if (this.testMode) {
+            this.ctx.fillText('Press SPACE to return to level select', this.width / 2, 250);
+        } else {
+            this.ctx.fillText('Press SPACE to restart', this.width / 2, 250);
+        }
     }
     
     renderVictory() {
@@ -690,7 +744,11 @@ class Game {
         this.ctx.fillText('The monkey recovered all the bananas!', this.width / 2, 200);
         
         this.ctx.font = '20px Arial';
-        this.ctx.fillText('Press SPACE to play again', this.width / 2, 250);
+        if (this.testMode) {
+            this.ctx.fillText('Press SPACE to return to level select', this.width / 2, 250);
+        } else {
+            this.ctx.fillText('Press SPACE to play again', this.width / 2, 250);
+        }
     }
     
     gameLoop(currentTime) {
@@ -699,18 +757,43 @@ class Game {
         
         // Handle menu input
         if (this.gameState === 'menu' && this.keys['Space']) {
-            this.gameState = 'playing';
-            this.currentStage = 1;
-            this.monkey.health = this.monkey.maxHealth;
-            this.monkey.lives = this.monkey.maxLives;
-            this.setupStage(this.currentStage);
+            this.gameState = this.testMode ? 'levelSelect' : 'playing';
+            if (!this.testMode) {
+                this.currentStage = 1;
+                this.monkey.health = this.monkey.maxHealth;
+                this.monkey.lives = this.monkey.maxLives;
+                this.setupStage(this.currentStage);
+            }
             // Clear the space key to prevent multiple triggers
             this.keys['Space'] = false;
         }
         
+        // Handle level selection input
+        if (this.gameState === 'levelSelect') {
+            if (this.keys['Digit1'] || this.keys['Numpad1']) {
+                this.currentStage = 1;
+                this.startLevel();
+                this.keys['Digit1'] = false;
+                this.keys['Numpad1'] = false;
+            } else if (this.keys['Digit2'] || this.keys['Numpad2']) {
+                this.currentStage = 2;
+                this.startLevel();
+                this.keys['Digit2'] = false;
+                this.keys['Numpad2'] = false;
+            } else if (this.keys['Digit3'] || this.keys['Numpad3']) {
+                this.currentStage = 3;
+                this.startLevel();
+                this.keys['Digit3'] = false;
+                this.keys['Numpad3'] = false;
+            } else if (this.keys['Escape']) {
+                this.gameState = 'menu';
+                this.keys['Escape'] = false;
+            }
+        }
+        
         // Handle game over/victory input
         if ((this.gameState === 'gameOver' || this.gameState === 'victory') && this.keys['Space']) {
-            this.gameState = 'menu';
+            this.gameState = this.testMode ? 'levelSelect' : 'menu';
             this.currentStage = 1;
             this.monkey.health = this.monkey.maxHealth;
             this.monkey.lives = this.monkey.maxLives;
