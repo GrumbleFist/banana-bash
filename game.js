@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 17;
+        this.totalImages = 18;
         
         // Player
         this.monkey = {
@@ -43,6 +43,7 @@ class Game {
         this.projectiles = [];
         this.collectibles = [];
         this.spikes = [];
+        this.boulders = [];
         
         // Input handling
         this.keys = {};
@@ -59,7 +60,7 @@ class Game {
     loadImages() {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
-            'spike', 'tree', 'cave', 'platform', 'heart', 
+            'spike', 'tree', 'cave', 'platform', 'heart', 'boulder',
             'background_sky', 'background_ground', 'background_layer', 'jungle_background', 'sun', 'clouds'
         ];
         
@@ -123,6 +124,7 @@ class Game {
         this.projectiles = [];
         this.collectibles = [];
         this.spikes = [];
+        this.boulders = [];
         
         // Reset monkey position (on ground since no starting platform)
         this.monkey.x = 50;
@@ -323,65 +325,94 @@ class Game {
     }
     
     setupStage3() {
-        // Add many spike pits for maximum difficulty (keep large)
-        this.spikes.push({ x: 100, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 200, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 300, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 400, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 500, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 600, y: this.height - 50, width: 40, height: 20 });
+        // Copy stage 1 layout but replace spikes with crocodiles, platforms, and boulders
         
-        // Add multiple floating platforms at different heights (normal size)
-        this.platforms.push({ x: 150, y: 300, width: 50, height: 15 });
-        this.platforms.push({ x: 250, y: 250, width: 50, height: 15 });
-        this.platforms.push({ x: 350, y: 200, width: 50, height: 15 });
-        this.platforms.push({ x: 450, y: 150, width: 50, height: 15 });
-        this.platforms.push({ x: 550, y: 100, width: 50, height: 15 });
-        this.platforms.push({ x: 650, y: 200, width: 50, height: 15 });
-        
-        // Add crocodile baddies that move between platforms (keep large)
+        // Add three crocodiles in the same positions as stage 1 spikes
         this.baddies.push({
-            x: 160,
-            y: 290,
-            width: 55,
-            height: 55,
-            type: 'crocodile',
+            x: 150,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'crocodile'
+        });
+        this.baddies.push({
+            x: 350,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'crocodile'
+        });
+        this.baddies.push({
+            x: 550,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'crocodile'
+        });
+        
+        // Add platforms above each crocodile
+        this.platforms.push({ x: 140, y: this.height - 120, width: 60, height: 15 });
+        this.platforms.push({ x: 340, y: this.height - 120, width: 60, height: 15 });
+        this.platforms.push({ x: 540, y: this.height - 120, width: 60, height: 15 });
+        
+        // Add boulders on each platform
+        this.boulders.push({
+            x: 150,
+            y: this.height - 140,
+            width: 30,
+            height: 30,
+            velocityX: 0,
+            velocityY: 0,
+            onPlatform: true,
+            platformX: 140,
+            platformWidth: 60
+        });
+        this.boulders.push({
+            x: 350,
+            y: this.height - 140,
+            width: 30,
+            height: 30,
+            velocityX: 0,
+            velocityY: 0,
+            onPlatform: true,
+            platformX: 340,
+            platformWidth: 60
+        });
+        this.boulders.push({
+            x: 550,
+            y: this.height - 140,
+            width: 30,
+            height: 30,
+            velocityX: 0,
+            velocityY: 0,
+            onPlatform: true,
+            platformX: 540,
+            platformWidth: 60
+        });
+        
+        // Add eagle baddie (same as stage 1)
+        this.baddies.push({
+            x: 300,
+            y: 50,
+            width: 60,
+            height: 40,
+            type: 'eagle',
             velocityX: 2.5,
             velocityY: 0,
-            platformStart: 150,
-            platformEnd: 200
+            lastEggDrop: 0,
+            eggDropInterval: 2000
         });
         
-        this.baddies.push({
-            x: 360,
-            y: 190,
-            width: 55,
-            height: 55,
-            type: 'crocodile',
-            velocityX: -2.5,
-            velocityY: 0,
-            platformStart: 350,
-            platformEnd: 400
-        });
-        
-        this.baddies.push({
-            x: 560,
-            y: 90,
-            width: 55,
-            height: 55,
-            type: 'crocodile',
-            velocityX: 2.5,
-            velocityY: 0,
-            platformStart: 550,
-            platformEnd: 600
-        });
-        
-        // Add more banana collectibles (keep large)
-        this.collectibles.push({ x: 170, y: 270, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 270, y: 220, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 370, y: 170, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 470, y: 120, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 570, y: 70, width: 25, height: 35, type: 'banana' });
+        // Add bananas above the platforms (same positions as stage 1)
+        this.collectibles.push({ x: 165, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 365, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 565, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
     }
     
     update(deltaTime) {
@@ -389,6 +420,7 @@ class Game {
             this.updateMonkey(deltaTime);
             this.updateBaddies(deltaTime);
             this.updateProjectiles(deltaTime);
+            this.updateBoulders(deltaTime);
             this.checkCollisions();
             this.checkWinCondition();
         }
@@ -529,6 +561,37 @@ class Game {
         }
     }
     
+    updateBoulders(deltaTime) {
+        for (let boulder of this.boulders) {
+            // Apply gravity to boulders
+            boulder.velocityY += 0.8;
+            boulder.y += boulder.velocityY;
+            
+            // Check if boulder is on a platform
+            let onPlatform = false;
+            for (let platform of this.platforms) {
+                if (boulder.x + boulder.width > platform.x && 
+                    boulder.x < platform.x + platform.width &&
+                    boulder.y + boulder.height >= platform.y &&
+                    boulder.y + boulder.height <= platform.y + 20) {
+                    boulder.y = platform.y - boulder.height;
+                    boulder.velocityY = 0;
+                    onPlatform = true;
+                    break;
+                }
+            }
+            
+            // Check if boulder hits ground
+            if (boulder.y > this.height - 45 - boulder.height) {
+                boulder.y = this.height - 45 - boulder.height;
+                boulder.velocityY = 0;
+                onPlatform = false;
+            }
+            
+            boulder.onPlatform = onPlatform;
+        }
+    }
+    
     checkCollisions() {
         // Check spike collisions (tight collision)
         for (let spike of this.spikes) {
@@ -559,6 +622,23 @@ class Game {
             if (this.checkCollision(this.monkey, collectible)) {
                 this.collectibles.splice(i, 1);
                 // Could add score or other effects here
+            }
+        }
+        
+        // Check boulder collisions and pushing
+        for (let boulder of this.boulders) {
+            if (this.checkCollision(this.monkey, boulder)) {
+                // Check if monkey is pushing the boulder
+                if (this.monkey.velocityX !== 0 && boulder.onPlatform) {
+                    // Push boulder in the direction monkey is moving
+                    boulder.velocityX = this.monkey.velocityX * 0.5; // Slower than monkey
+                    boulder.x += boulder.velocityX;
+                    
+                    // Check if boulder falls off platform
+                    if (boulder.x < boulder.platformX || boulder.x + boulder.width > boulder.platformX + boulder.platformWidth) {
+                        boulder.onPlatform = false;
+                    }
+                }
             }
         }
     }
@@ -855,6 +935,19 @@ class Game {
                 this.ctx.fillRect(collectible.x, collectible.y, collectible.width, collectible.height);
                 this.ctx.fillStyle = '#8B4513';
                 this.ctx.fillRect(collectible.x + 2, collectible.y + 2, 3, 3);
+            }
+        }
+        
+        // Draw boulders
+        for (let boulder of this.boulders) {
+            if (this.images.boulder) {
+                this.ctx.drawImage(this.images.boulder, boulder.x, boulder.y, boulder.width, boulder.height);
+            } else {
+                // Fallback: draw gray boulder
+                this.ctx.fillStyle = '#696969';
+                this.ctx.fillRect(boulder.x, boulder.y, boulder.width, boulder.height);
+                this.ctx.fillStyle = '#808080';
+                this.ctx.fillRect(boulder.x + 2, boulder.y + 2, boulder.width - 4, boulder.height - 4);
             }
         }
         
