@@ -7,7 +7,7 @@ class Game {
         this.height = this.canvas.height;
         
         // Game state
-        this.gameState = 'menu'; // menu, playing, gameOver, victory
+        this.gameState = 'loading'; // loading, menu, playing, gameOver, victory
         this.currentStage = 1;
         this.maxStages = 3;
         
@@ -90,8 +90,9 @@ class Game {
     }
     
     init() {
+        this.gameState = 'menu';
         this.setupStage(this.currentStage);
-        this.gameLoop();
+        this.gameLoop(0);
     }
     
     setupStage(stage) {
@@ -696,6 +697,8 @@ class Game {
             this.monkey.health = this.monkey.maxHealth;
             this.monkey.lives = this.monkey.maxLives;
             this.setupStage(this.currentStage);
+            // Clear the space key to prevent multiple triggers
+            this.keys['Space'] = false;
         }
         
         // Handle game over/victory input
@@ -704,6 +707,8 @@ class Game {
             this.currentStage = 1;
             this.monkey.health = this.monkey.maxHealth;
             this.monkey.lives = this.monkey.maxLives;
+            // Clear the space key to prevent multiple triggers
+            this.keys['Space'] = false;
         }
         
         this.update(deltaTime);
