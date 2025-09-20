@@ -160,20 +160,20 @@ class Game {
     
     setupStage1() {
         // Add three sets of 3 spikes each, spread across the map
-        // First set of 3 spikes (early in level)
+        // First set of 3 spikes (early in level) - closer together
         this.spikes.push({ x: 150, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 170, y: this.height - 40, width: 40, height: 20 });
         this.spikes.push({ x: 190, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 230, y: this.height - 40, width: 40, height: 20 });
         
-        // Second set of 3 spikes (middle of level)
+        // Second set of 3 spikes (middle of level) - closer together
         this.spikes.push({ x: 350, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 370, y: this.height - 40, width: 40, height: 20 });
         this.spikes.push({ x: 390, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 430, y: this.height - 40, width: 40, height: 20 });
         
-        // Third set of 3 spikes (near the end)
+        // Third set of 3 spikes (near the end) - closer together
         this.spikes.push({ x: 550, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 570, y: this.height - 40, width: 40, height: 20 });
         this.spikes.push({ x: 590, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 630, y: this.height - 40, width: 40, height: 20 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
