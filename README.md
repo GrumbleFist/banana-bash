@@ -1,0 +1,230 @@
+# Banana Bash - Monkey Platformer Game
+
+A side-scrolling platform game where a brave monkey must recover stolen bananas from various baddies across three challenging stages.
+
+## Game Overview
+
+**Banana Bash** is an HTML5 Canvas-based platformer game featuring:
+- A monkey protagonist with 2 health points and 2 lives
+- Three progressively difficult stages with unique enemies
+- Collectible bananas scattered throughout each level
+- Spike pits and other obstacles to navigate
+- Multiple enemy types with different attack patterns
+
+## How to Play
+
+### Controls
+- **WASD** or **Arrow Keys**: Move the monkey left/right
+- **SPACE**: Jump
+- **SPACE** (on menu screens): Start game or restart
+
+### Objective
+Navigate through three stages, avoid enemies and obstacles, collect bananas, and reach the cave at the end of each level to recover the stolen bananas.
+
+### Health & Lives System
+- The monkey starts with **2 health points** and **2 lives**
+- Taking damage reduces health by 1
+- When health reaches 0, the monkey loses a life and restarts the current level
+- When all lives are lost, it's Game Over
+- Complete all three stages to achieve Victory!
+
+## Game Stages
+
+### Stage 1: Eagle's Domain
+- **Enemy**: Eagle that flies at the top of the screen
+- **Attack**: Drops eggs that fall toward the monkey
+- **Obstacles**: Three spike pits to jump over
+- **Difficulty**: Beginner
+
+### Stage 2: Snake's Lair
+- **Enemy**: Snakes that patrol floating platforms
+- **Attack**: Direct contact damage
+- **Obstacles**: Four spike pits and floating platforms
+- **Collectibles**: Three bananas on platforms
+- **Difficulty**: Intermediate
+
+### Stage 3: Crocodile's Swamp
+- **Enemy**: Crocodiles that move between multiple platforms
+- **Attack**: Direct contact damage
+- **Obstacles**: Six spike pits and multiple floating platforms at various heights
+- **Collectibles**: Five bananas scattered across platforms
+- **Difficulty**: Expert
+
+## Game Assets
+
+The game includes the following visual assets (currently rendered as colored rectangles with basic shapes):
+
+### Character Assets
+- **monkey.png** (40x40px) - The main character, brown with black eyes and mouth
+- **eagle.png** (50x30px) - Flying enemy with brown body and orange beak
+- **snake.png** (40x40px) - Green snake with red tongue and body patterns
+- **crocodile.png** (45x45px) - Dark green crocodile with white teeth
+
+### Collectible Assets
+- **banana.png** (20x30px) - Golden banana with brown tip
+- **egg.png** (15x15px) - White egg with subtle shell pattern
+
+### Environment Assets
+- **spike.png** (40x20px) - Red spikes on brown base
+- **tree.png** (60x80px) - Green tree with brown trunk and branches
+- **cave.png** (80x60px) - Brown cave entrance with black opening
+- **platform.png** (100x20px) - Brown wooden platform with texture
+
+### UI Assets
+- **heart.png** (20x20px) - Red heart shape for health display
+
+### Background Assets
+- **background_sky.png** (800x400px) - Sky gradient with white clouds
+- **background_ground.png** (800x100px) - Brown ground with green grass and texture
+
+## File Structure
+
+```
+Banana Bash/
+├── index.html              # Main game HTML file
+├── game.js                 # Core game logic and mechanics
+├── create_assets.html      # Asset creation tool (browser-based)
+├── create_simple_assets.html # Simple asset generator
+├── generate_assets.js      # Node.js asset generator script
+├── package.json            # Project dependencies and scripts
+├── assets/                 # Directory for PNG assets
+│   ├── monkey.png
+│   ├── eagle.png
+│   ├── snake.png
+│   ├── crocodile.png
+│   ├── banana.png
+│   ├── egg.png
+│   ├── spike.png
+│   ├── tree.png
+│   ├── cave.png
+│   ├── platform.png
+│   ├── heart.png
+│   ├── background_sky.png
+│   └── background_ground.png
+└── README.md               # This documentation file
+```
+
+## Installation & Setup
+
+### Option 1: Direct Browser Play
+1. Download all files to a local directory
+2. Open `index.html` in a web browser
+3. Start playing immediately!
+
+### Option 2: Local Server (Recommended)
+1. Install Python (if not already installed)
+2. Navigate to the game directory in terminal/command prompt
+3. Run: `python -m http.server 8000`
+4. Open browser and go to: `http://localhost:8000`
+
+### Option 3: Node.js Asset Generation
+1. Install Node.js
+2. Run: `npm install` to install dependencies
+3. Run: `npm run generate-assets` to create PNG assets
+4. Open `index.html` in browser
+
+## Asset Creation Tools
+
+### Browser-Based Asset Creator
+- Open `create_assets.html` in a web browser
+- View all game assets with detailed drawings
+- Click "Download All Assets" to save PNG files
+- Assets are generated using HTML5 Canvas
+
+### Simple Asset Generator
+- Open `create_simple_assets.html` in a web browser
+- Automatically downloads basic colored rectangle assets
+- Quick way to get placeholder assets for testing
+
+### Node.js Asset Generator
+- Requires Node.js and canvas package
+- Run `node generate_assets.js` to generate all assets
+- Creates high-quality PNG files in the assets directory
+
+## Game Features
+
+### Core Mechanics
+- **Physics**: Gravity, jumping, collision detection
+- **Health System**: Damage tracking with visual feedback
+- **Lives System**: Level restart on health depletion
+- **Progressive Difficulty**: Each stage increases in challenge
+- **Collectibles**: Bananas to collect for bonus points
+
+### Visual Elements
+- **Menu System**: Start screen, game over, and victory screens
+- **UI Display**: Health hearts, lives counter, stage indicator
+- **Enemy AI**: Different movement patterns for each enemy type
+- **Platform Mechanics**: Ground platforms and floating platforms
+
+### Audio (Future Enhancement)
+- Background music for each stage
+- Sound effects for jumping, collecting, and damage
+- Victory and game over music
+
+## Technical Details
+
+### Technologies Used
+- **HTML5 Canvas**: For rendering graphics and game loop
+- **JavaScript ES6+**: Modern JavaScript features and classes
+- **CSS3**: Styling and layout
+- **Node.js**: Optional asset generation (with canvas package)
+
+### Browser Compatibility
+- Chrome 60+
+- Firefox 55+
+- Safari 12+
+- Edge 79+
+
+### Performance
+- 60 FPS game loop using requestAnimationFrame
+- Efficient collision detection using AABB (Axis-Aligned Bounding Box)
+- Optimized rendering with minimal redraws
+
+## Future Enhancements
+
+### Planned Features
+- **Sound Effects**: Audio feedback for all game actions
+- **Background Music**: Stage-specific music tracks
+- **Power-ups**: Temporary abilities like invincibility or double jump
+- **More Stages**: Additional levels with new enemies
+- **Score System**: Points for bananas collected and enemies avoided
+- **High Score**: Local storage for best times and scores
+- **Mobile Support**: Touch controls for mobile devices
+
+### Potential Additions
+- **Boss Battles**: End-of-stage boss enemies
+- **Secret Areas**: Hidden collectibles and bonus levels
+- **Character Customization**: Different monkey skins
+- **Level Editor**: Create custom stages
+- **Multiplayer**: Co-op or competitive modes
+
+## Development Notes
+
+### Code Structure
+- **Game Class**: Main game controller with state management
+- **Modular Design**: Separate methods for different game systems
+- **Event-Driven**: Input handling and game loop separation
+- **Extensible**: Easy to add new enemies, stages, and features
+
+### Asset Guidelines
+- All assets are pixel-art style with simple shapes
+- Consistent color palette for cohesive visual design
+- Optimized sizes for web performance
+- Transparent backgrounds where appropriate
+
+## Credits
+
+**Banana Bash** was created as a complete HTML5 platformer game featuring:
+- Original game design and mechanics
+- Custom JavaScript game engine
+- Pixel-art style assets
+- Progressive difficulty system
+- Complete three-stage adventure
+
+## License
+
+This project is open source and available under the MIT License. Feel free to modify, distribute, and enhance the game!
+
+---
+
+**Enjoy playing Banana Bash! Help the monkey recover those stolen bananas! 🐒🍌**

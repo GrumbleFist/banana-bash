@@ -1,0 +1,16 @@
+{
+  "name": "banana-bash",
+  "version": "1.0.0",
+  "description": "A side-scrolling platform game where a monkey recovers stolen bananas",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "generate-assets": "node generate_assets.js"
+  },
+  "keywords": ["game", "platformer", "monkey", "banana"],
+  "author": "Banana Bash Team",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^2.11.2"
+  }
+}

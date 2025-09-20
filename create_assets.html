@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Creator - Banana Bash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .asset-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            background: white;
+            margin: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .download-all {
+            background: #2196F3;
+            font-size: 16px;
+            padding: 15px 30px;
+        }
+        .download-all:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Banana Bash - Asset Creator</h1>
+    <p>This page generates all the PNG assets for the game. Click "Download All" to save all assets.</p>
+    
+    <button class="download-all" onclick="downloadAllAssets()">Download All Assets</button>
+    
+    <div id="assets"></div>
+
+    <script>
+        const assets = [
+            { name: 'monkey', width: 40, height: 40, draw: drawMonkey },
+            { name: 'eagle', width: 50, height: 30, draw: drawEagle },
+            { name: 'snake', width: 40, height: 40, draw: drawSnake },
+            { name: 'crocodile', width: 45, height: 45, draw: drawCrocodile },
+            { name: 'banana', width: 20, height: 30, draw: drawBanana },
+            { name: 'egg', width: 15, height: 15, draw: drawEgg },
+            { name: 'spike', width: 40, height: 20, draw: drawSpike },
+            { name: 'tree', width: 60, height: 80, draw: drawTree },
+            { name: 'cave', width: 80, height: 60, draw: drawCave },
+            { name: 'platform', width: 100, height: 20, draw: drawPlatform },
+            { name: 'heart', width: 20, height: 20, draw: drawHeart },
+            { name: 'background_sky', width: 800, height: 400, draw: drawBackgroundSky },
+            { name: 'background_ground', width: 800, height: 100, draw: drawBackgroundGround }
+        ];
+
+        function drawMonkey(ctx) {
+            // Monkey body
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(5, 10, 30, 25);
+            
+            // Monkey head
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(10, 5, 20, 20);
+            
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(14, 8, 3, 3);
+            ctx.fillRect(23, 8, 3, 3);
+            
+            // Nose
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(19, 12, 2, 2);
+            
+            // Mouth
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(16, 16, 8, 2);
+            
+            // Arms
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(2, 15, 8, 15);
+            ctx.fillRect(30, 15, 8, 15);
+            
+            // Legs
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(12, 30, 6, 10);
+            ctx.fillRect(22, 30, 6, 10);
+        }
+
+        function drawEagle(ctx) {
+            // Eagle body
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(10, 8, 25, 15);
+            
+            // Eagle head
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(5, 5, 15, 12);
+            
+            // Beak
+            ctx.fillStyle = '#FFA500';
+            ctx.fillRect(2, 8, 8, 4);
+            
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(7, 6, 2, 2);
+            ctx.fillRect(11, 6, 2, 2);
+            
+            // Wings
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(0, 10, 15, 8);
+            ctx.fillRect(35, 10, 15, 8);
+            
+            // Tail
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(35, 12, 8, 6);
+        }
+
+        function drawSnake(ctx) {
+            // Snake body
+            ctx.fillStyle = '#228B22';
+            ctx.fillRect(5, 10, 30, 20);
+            
+            // Snake head
+            ctx.fillStyle = '#32CD32';
+            ctx.fillRect(2, 8, 15, 12);
+            
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(4, 10, 2, 2);
+            ctx.fillRect(8, 10, 2, 2);
+            
+            // Tongue
+            ctx.fillStyle = '#FF0000';
+            ctx.fillRect(0, 12, 3, 1);
+            ctx.fillRect(0, 14, 3, 1);
+            
+            // Body pattern
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(8, 15, 4, 2);
+            ctx.fillRect(15, 15, 4, 2);
+            ctx.fillRect(22, 15, 4, 2);
+        }
+
+        function drawCrocodile(ctx) {
+            // Crocodile body
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(5, 15, 35, 20);
+            
+            // Crocodile head
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(2, 10, 20, 15);
+            
+            // Snout
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(0, 12, 8, 8);
+            
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(5, 8, 2, 2);
+            ctx.fillRect(10, 8, 2, 2);
+            
+            // Teeth
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(1, 15, 2, 3);
+            ctx.fillRect(4, 15, 2, 3);
+            
+            // Legs
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(8, 30, 6, 8);
+            ctx.fillRect(18, 30, 6, 8);
+            ctx.fillRect(28, 30, 6, 8);
+            ctx.fillRect(38, 30, 6, 8);
+            
+            // Tail
+            ctx.fillStyle = '#006400';
+            ctx.fillRect(35, 18, 10, 8);
+        }
+
+        function drawBanana(ctx) {
+            // Banana body
+            ctx.fillStyle = '#FFD700';
+            ctx.fillRect(3, 5, 12, 20);
+            
+            // Banana curve
+            ctx.fillStyle = '#FFD700';
+            ctx.fillRect(8, 2, 8, 15);
+            
+            // Banana tip
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(2, 2, 3, 3);
+            
+            // Banana spots
+            ctx.fillStyle = '#DAA520';
+            ctx.fillRect(6, 8, 2, 2);
+            ctx.fillRect(10, 12, 2, 2);
+            ctx.fillRect(7, 16, 2, 2);
+        }
+
+        function drawEgg(ctx) {
+            // Egg body
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(2, 2, 11, 11);
+            
+            // Egg shell pattern
+            ctx.fillStyle = '#F0F0F0';
+            ctx.fillRect(4, 4, 2, 2);
+            ctx.fillRect(8, 6, 2, 2);
+            ctx.fillRect(6, 9, 2, 2);
+        }
+
+        function drawSpike(ctx) {
+            // Spike base
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(0, 10, 40, 10);
+            
+            // Spikes
+            ctx.fillStyle = '#FF0000';
+            for (let i = 0; i < 5; i++) {
+                ctx.fillRect(i * 8, 5, 4, 10);
+            }
+        }
+
+        function drawTree(ctx) {
+            // Tree trunk
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(25, 40, 10, 40);
+            
+            // Tree leaves
+            ctx.fillStyle = '#228B22';
+            ctx.fillRect(5, 10, 50, 40);
+            
+            // Tree branches
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(15, 30, 8, 5);
+            ctx.fillRect(37, 30, 8, 5);
+            ctx.fillRect(20, 25, 5, 8);
+            ctx.fillRect(35, 25, 5, 8);
+        }
+
+        function drawCave(ctx) {
+            // Cave entrance
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(0, 20, 80, 40);
+            
+            // Cave opening
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(10, 30, 60, 20);
+            
+            // Cave rocks
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(5, 15, 10, 10);
+            ctx.fillRect(65, 15, 10, 10);
+            ctx.fillRect(30, 10, 15, 8);
+        }
+
+        function drawPlatform(ctx) {
+            // Platform base
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(0, 0, 100, 20);
+            
+            // Platform texture
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(0, 0, 100, 5);
+            ctx.fillRect(0, 15, 100, 5);
+            
+            // Platform details
+            ctx.fillStyle = '#A0522D';
+            for (let i = 0; i < 10; i++) {
+                ctx.fillRect(i * 10, 5, 2, 10);
+            }
+        }
+
+        function drawHeart(ctx) {
+            // Heart shape
+            ctx.fillStyle = '#FF0000';
+            ctx.fillRect(5, 8, 10, 8);
+            ctx.fillRect(3, 6, 6, 6);
+            ctx.fillRect(11, 6, 6, 6);
+            ctx.fillRect(1, 8, 4, 4);
+            ctx.fillRect(15, 8, 4, 4);
+        }
+
+        function drawBackgroundSky(ctx) {
+            // Sky gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, '#87CEEB');
+            gradient.addColorStop(1, '#98FB98');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 800, 400);
+            
+            // Clouds
+            ctx.fillStyle = '#FFFFFF';
+            for (let i = 0; i < 5; i++) {
+                const x = 100 + i * 150;
+                const y = 50 + (i % 2) * 30;
+                ctx.fillRect(x, y, 60, 20);
+                ctx.fillRect(x + 10, y - 10, 40, 20);
+                ctx.fillRect(x + 20, y + 10, 30, 15);
+            }
+        }
+
+        function drawBackgroundGround(ctx) {
+            // Ground
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(0, 0, 800, 100);
+            
+            // Grass
+            ctx.fillStyle = '#228B22';
+            ctx.fillRect(0, 0, 800, 20);
+            
+            // Ground texture
+            ctx.fillStyle = '#654321';
+            for (let i = 0; i < 80; i++) {
+                ctx.fillRect(i * 10, 20, 2, 80);
+            }
+        }
+
+        function createAsset(asset) {
+            const canvas = document.createElement('canvas');
+            canvas.width = asset.width;
+            canvas.height = asset.height;
+            const ctx = canvas.getContext('2d');
+            
+            asset.draw(ctx);
+            
+            const container = document.createElement('div');
+            container.className = 'asset-container';
+            
+            const label = document.createElement('div');
+            label.textContent = asset.name;
+            label.style.fontWeight = 'bold';
+            
+            const downloadBtn = document.createElement('button');
+            downloadBtn.textContent = 'Download';
+            downloadBtn.onclick = () => downloadAsset(canvas, asset.name);
+            
+            container.appendChild(label);
+            container.appendChild(canvas);
+            container.appendChild(downloadBtn);
+            
+            document.getElementById('assets').appendChild(container);
+        }
+
+        function downloadAsset(canvas, name) {
+            const link = document.createElement('a');
+            link.download = `${name}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function downloadAllAssets() {
+            assets.forEach(asset => {
+                const canvas = document.createElement('canvas');
+                canvas.width = asset.width;
+                canvas.height = asset.height;
+                const ctx = canvas.getContext('2d');
+                asset.draw(ctx);
+                
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.download = `${asset.name}.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+                }, 100);
+            });
+        }
+
+        // Create all assets when page loads
+        window.addEventListener('load', () => {
+            assets.forEach(createAsset);
+        });
+    </script>
+</body>
+</html>
