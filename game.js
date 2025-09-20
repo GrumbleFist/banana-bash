@@ -120,17 +120,17 @@ class Game {
         
         // Reset monkey position (on ground since no starting platform)
         this.monkey.x = 50;
-        this.monkey.y = this.height - 30 - this.monkey.height; // On ground level
+        this.monkey.y = this.height - 45 - this.monkey.height; // On ground level
         this.monkey.velocityX = 0;
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
         
-        // Create ground platform (50% taller)
+        // Create ground platform (50% bigger - 45px height)
         this.platforms.push({
             x: 0,
-            y: this.height - 30,
+            y: this.height - 45,
             width: this.width,
-            height: 30
+            height: 45
         });
         
         // Starting tree platform removed for easier banana collection
@@ -138,9 +138,9 @@ class Game {
         // Create cave finish line
         this.platforms.push({
             x: this.width - 100,
-            y: this.height - 30,
+            y: this.height - 45,
             width: 100,
-            height: 30
+            height: 45
         });
         
         if (stage === 1) {
@@ -155,19 +155,19 @@ class Game {
     setupStage1() {
         // Add three sets of 3 spikes each, spread across the map
         // First set of 3 spikes (early in level) - closer together
-        this.spikes.push({ x: 150, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 170, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 190, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 150, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 170, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 190, y: this.height - 65, width: 40, height: 20 });
         
         // Second set of 3 spikes (middle of level) - closer together
-        this.spikes.push({ x: 350, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 370, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 390, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 350, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 370, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 390, y: this.height - 65, width: 40, height: 20 });
         
         // Third set of 3 spikes (near the end) - closer together
-        this.spikes.push({ x: 550, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 570, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 590, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 550, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 570, y: this.height - 65, width: 40, height: 20 });
+        this.spikes.push({ x: 590, y: this.height - 65, width: 40, height: 20 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
@@ -182,10 +182,10 @@ class Game {
             eggDropInterval: 2000
         });
         
-        // Add bananas above each spike set for collection (higher for safe jumping)
-        this.collectibles.push({ x: 165, y: this.height - 120, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 365, y: this.height - 120, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 565, y: this.height - 120, width: 25, height: 35, type: 'banana' });
+        // Add bananas at monkey's jump height for perfect collection
+        this.collectibles.push({ x: 165, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 365, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 565, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
     }
     
     setupStage2() {
@@ -447,10 +447,12 @@ class Game {
     }
     
     checkCollision(rect1, rect2) {
-        return rect1.x < rect2.x + rect2.width &&
-               rect1.x + rect1.width > rect2.x &&
-               rect1.y < rect2.y + rect2.height &&
-               rect1.y + rect1.height > rect2.y;
+        // Tighter collision detection with 2px buffer for more precise gameplay
+        const buffer = 2;
+        return rect1.x + buffer < rect2.x + rect2.width - buffer &&
+               rect1.x + rect1.width - buffer > rect2.x + buffer &&
+               rect1.y + buffer < rect2.y + rect2.height - buffer &&
+               rect1.y + rect1.height - buffer > rect2.y + buffer;
     }
     
     takeDamage() {
@@ -609,7 +611,7 @@ class Game {
         // Draw platforms
         for (let platform of this.platforms) {
             // Check if this is a ground platform (at the bottom of the screen)
-            const isGroundPlatform = platform.y >= this.height - 40;
+            const isGroundPlatform = platform.y >= this.height - 55;
             
             if (isGroundPlatform && this.images.background_ground) {
                 // Use background_ground.png for ground platforms
