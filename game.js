@@ -187,6 +187,11 @@ class Game {
             lastEggDrop: 0,
             eggDropInterval: 2000
         });
+        
+        // Add bananas above each spike set for collection
+        this.collectibles.push({ x: 165, y: this.height - 80, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 365, y: this.height - 80, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 565, y: this.height - 80, width: 25, height: 35, type: 'banana' });
     }
     
     setupStage2() {
