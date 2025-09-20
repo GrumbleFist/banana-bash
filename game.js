@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 16;
+        this.totalImages = 15;
         
         // Player
         this.monkey = {
@@ -57,7 +57,7 @@ class Game {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
             'spike', 'tree', 'cave', 'platform', 'heart', 
-            'background_sky', 'background_ground', 'background_layer', 'sun', 'clouds'
+            'background_sky', 'background_ground', 'sun', 'clouds'
         ];
         
         imageFiles.forEach(filename => {
@@ -598,24 +598,9 @@ class Game {
     }
     
     renderGame() {
-        // Draw back layer - distant mountains and landscape (behind everything)
-        if (this.images.background_layer) {
-            // Draw background layer only in the upper portion to avoid covering game elements
-            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height * 0.6);
-        } else {
-            // Fallback: draw sky background if background_layer is missing
-            if (this.images.background_sky) {
-                const bgWidth = this.width * 1.5;
-                const bgHeight = this.height * 1.5;
-                const bgX = (this.width - bgWidth) / 2;
-                const bgY = (this.height - bgHeight) / 2;
-                this.ctx.drawImage(this.images.background_sky, bgX, bgY, bgWidth, bgHeight);
-            } else {
-                // Final fallback: solid color background
-                this.ctx.fillStyle = '#87CEEB';
-                this.ctx.fillRect(0, 0, this.width, this.height);
-            }
-        }
+        // Draw simple solid background for now - no background layers
+        this.ctx.fillStyle = '#87CEEB';
+        this.ctx.fillRect(0, 0, this.width, this.height);
         
         // Draw middle layer - sun and clouds
         if (this.images.sun) {
