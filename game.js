@@ -600,7 +600,8 @@ class Game {
     renderGame() {
         // Draw back layer - distant mountains and landscape (behind everything)
         if (this.images.background_layer) {
-            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height);
+            // Draw background layer only in the upper portion to avoid covering game elements
+            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height * 0.6);
         } else {
             // Fallback: draw sky background if background_layer is missing
             if (this.images.background_sky) {
