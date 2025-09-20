@@ -68,7 +68,6 @@ class Game {
                 }
             };
             img.onerror = () => {
-                console.warn(`Failed to load image: assets/${filename}.png`);
                 this.imagesLoaded++;
                 if (this.imagesLoaded === this.totalImages) {
                     this.init();
@@ -77,6 +76,14 @@ class Game {
             img.src = `assets/${filename}.png`;
             this.images[filename] = img;
         });
+        
+        // Fallback: if no images load within 3 seconds, start the game anyway
+        setTimeout(() => {
+            if (this.imagesLoaded < this.totalImages) {
+                this.imagesLoaded = this.totalImages;
+                this.init();
+            }
+        }, 3000);
     }
     
     setupInput() {

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banana Bash - Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #87CEEB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 3px solid #8B4513;
+            background: #87CEEB;
+        }
+        #gameContainer {
+            text-align: center;
+        }
+        #instructions {
+            margin-top: 10px;
+            color: #8B4513;
+            font-weight: bold;
+        }
+        #debug {
+            margin-top: 10px;
+            color: #FF0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div id="instructions">
+            Use WASD or Arrow Keys to move, SPACE to jump
+        </div>
+        <div id="debug">
+            Press SPACE on menu to start!
+        </div>
+    </div>
+    <script>
+        // Simple test version
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const debug = document.getElementById('debug');
+        
+        let gameState = 'menu';
+        let keys = {};
+        
+        // Input handling
+        document.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (e.code === 'Space') {
+                debug.textContent = `Spacebar pressed! GameState: ${gameState}`;
+                if (gameState === 'menu') {
+                    gameState = 'playing';
+                    debug.textContent = 'Game started!';
+                }
+            }
+        });
+        
+        document.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+        
+        // Simple render loop
+        function render() {
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, 800, 400);
+            
+            if (gameState === 'menu') {
+                ctx.fillStyle = '#8B4513';
+                ctx.font = '48px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('BANANA BASH', 400, 150);
+                
+                ctx.font = '24px Arial';
+                ctx.fillText('Press SPACE to start!', 400, 200);
+                
+                // Draw monkey
+                ctx.fillStyle = '#8B4513';
+                ctx.fillRect(380, 250, 40, 40);
+            } else if (gameState === 'playing') {
+                ctx.fillStyle = '#8B4513';
+                ctx.font = '32px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('GAME STARTED!', 400, 200);
+                
+                ctx.font = '18px Arial';
+                ctx.fillText('Spacebar input is working!', 400, 250);
+            }
+            
+            requestAnimationFrame(render);
+        }
+        
+        render();
+    </script>
+</body>
+</html>
