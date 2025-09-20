@@ -341,7 +341,7 @@ class Game {
         // Add three crocodiles in the same positions as stage 1 spikes (twice the size - 160x160px)
         this.baddies.push({
             x: 150,
-            y: this.height - 45,
+            y: this.height - 160,
             width: 160,
             height: 160,
             velocityX: 0,
@@ -350,7 +350,7 @@ class Game {
         });
         this.baddies.push({
             x: 350,
-            y: this.height - 45,
+            y: this.height - 160,
             width: 160,
             height: 160,
             velocityX: 0,
@@ -359,7 +359,7 @@ class Game {
         });
         this.baddies.push({
             x: 550,
-            y: this.height - 45,
+            y: this.height - 160,
             width: 160,
             height: 160,
             velocityX: 0,
