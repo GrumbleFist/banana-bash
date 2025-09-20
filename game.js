@@ -612,46 +612,14 @@ class Game {
             this.ctx.drawImage(this.images.clouds, 400, 25, 110, 55);
         }
         
-        // Draw platforms
+        // Draw platforms - simplified for debugging
         for (let platform of this.platforms) {
             // Check if this is a ground platform (at the bottom of the screen)
             const isGroundPlatform = platform.y >= this.height - 40;
             
-            if (isGroundPlatform && this.images.background_ground) {
-                // Use background_ground.png for ground platforms
-                const tileWidth = 800;
-                const tileHeight = 100;
-                for (let x = 0; x < platform.width; x += tileWidth) {
-                    for (let y = 0; y < platform.height; y += tileHeight) {
-                        this.ctx.drawImage(
-                            this.images.background_ground, 
-                            platform.x + x, 
-                            platform.y + y, 
-                            Math.min(tileWidth, platform.width - x), 
-                            Math.min(tileHeight, platform.height - y)
-                        );
-                    }
-                }
-            } else if (this.images.platform) {
-                // Use platform.png for floating platforms
-                const tileWidth = 100;
-                const tileHeight = 20;
-                for (let x = 0; x < platform.width; x += tileWidth) {
-                    for (let y = 0; y < platform.height; y += tileHeight) {
-                        this.ctx.drawImage(
-                            this.images.platform, 
-                            platform.x + x, 
-                            platform.y + y, 
-                            Math.min(tileWidth, platform.width - x), 
-                            Math.min(tileHeight, platform.height - y)
-                        );
-                    }
-                }
-            } else {
-                // Fallback to colored rectangles
-                this.ctx.fillStyle = isGroundPlatform ? '#8B4513' : '#8B4513';
-                this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
-            }
+            // Use simple colored rectangles for now
+            this.ctx.fillStyle = isGroundPlatform ? '#8B4513' : '#654321';
+            this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
         }
         
         // Draw tree on starting platform
@@ -719,13 +687,13 @@ class Game {
             }
         }
         
-        // Draw monkey
-        if (this.images.monkey) {
-            this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
-        } else {
-            this.ctx.fillStyle = '#8B4513';
-            this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
-        }
+        // Draw monkey - with debugging
+        this.ctx.fillStyle = '#FF0000'; // Bright red for debugging
+        this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+        
+        // Also draw a bright yellow rectangle for the monkey position
+        this.ctx.fillStyle = '#FFFF00';
+        this.ctx.fillRect(this.monkey.x - 5, this.monkey.y - 5, this.monkey.width + 10, this.monkey.height + 10);
         
         // Draw cave (keep large)
         if (this.images.cave) {
