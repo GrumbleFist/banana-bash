@@ -195,46 +195,131 @@ class Game {
     }
     
     setupStage2() {
-        // Add more spike pits for increased difficulty (keep large)
-        this.spikes.push({ x: 150, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 300, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 500, y: this.height - 50, width: 40, height: 20 });
-        this.spikes.push({ x: 650, y: this.height - 50, width: 40, height: 20 });
+        // Copy stage 1 layout but replace spikes with snakes
         
-        // Add floating platforms (normal size)
-        this.platforms.push({ x: 200, y: 250, width: 60, height: 15 });
-        this.platforms.push({ x: 400, y: 200, width: 60, height: 15 });
-        this.platforms.push({ x: 600, y: 150, width: 60, height: 15 });
-        
-        // Add snake baddies that move on platforms (keep large)
+        // Add three sets of 3 snakes each, spread across the map (replacing spikes)
+        // First set of 3 snakes (early in level) - under bananas, jump randomly
         this.baddies.push({
-            x: 220,
-            y: 240,
-            width: 50,
-            height: 50,
-            type: 'snake',
-            velocityX: 2,
+            x: 150,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
             velocityY: 0,
-            platformStart: 200,
-            platformEnd: 260
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120 // Random jump every 1-3 seconds
+        });
+        this.baddies.push({
+            x: 170,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        this.baddies.push({
+            x: 190,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
         });
         
+        // Second set of 3 snakes (middle of level) - under bananas, jump randomly
         this.baddies.push({
-            x: 420,
-            y: 190,
-            width: 50,
-            height: 50,
-            type: 'snake',
-            velocityX: -2,
+            x: 350,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
             velocityY: 0,
-            platformStart: 400,
-            platformEnd: 460
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        this.baddies.push({
+            x: 370,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        this.baddies.push({
+            x: 390,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
         });
         
-        // Add banana collectibles (keep large)
-        this.collectibles.push({ x: 230, y: 220, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 430, y: 170, width: 25, height: 35, type: 'banana' });
-        this.collectibles.push({ x: 630, y: 120, width: 25, height: 35, type: 'banana' });
+        // Third set of 3 snakes (near the end) - under bananas, jump randomly
+        this.baddies.push({
+            x: 550,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        this.baddies.push({
+            x: 570,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        this.baddies.push({
+            x: 590,
+            y: this.height - 45,
+            width: 40,
+            height: 40,
+            velocityX: 0,
+            velocityY: 0,
+            type: 'snake',
+            jumpTimer: 0,
+            jumpInterval: 60 + Math.random() * 120
+        });
+        
+        // Add eagle baddie (same as stage 1)
+        this.baddies.push({
+            x: 300,
+            y: 50,
+            width: 60,
+            height: 40,
+            type: 'eagle',
+            velocityX: 2.5,
+            velocityY: 0,
+            lastEggDrop: 0,
+            eggDropInterval: 2000
+        });
+        
+        // Add bananas above the snakes (same positions as stage 1)
+        this.collectibles.push({ x: 165, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 365, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
+        this.collectibles.push({ x: 565, y: this.height - 45 - this.monkey.height - 60, width: 25, height: 35, type: 'banana' });
     }
     
     setupStage3() {
@@ -389,16 +474,24 @@ class Game {
                     baddie.lastEggDrop = Date.now();
                 }
             } else if (baddie.type === 'snake') {
-                // Snake moves back and forth on platform
-                baddie.x += baddie.velocityX;
-                if (baddie.platformStart && baddie.platformEnd) {
-                    if (baddie.x <= baddie.platformStart || baddie.x + baddie.width >= baddie.platformEnd) {
-                        baddie.velocityX *= -1;
-                    }
-                } else {
-                    if (baddie.x <= 150 || baddie.x >= this.width - 200) {
-                        baddie.velocityX *= -1;
-                    }
+                // Snake jumps randomly from ground position
+                baddie.jumpTimer++;
+                
+                if (baddie.jumpTimer >= baddie.jumpInterval) {
+                    // Jump up
+                    baddie.velocityY = -8; // Jump power
+                    baddie.jumpTimer = 0;
+                    baddie.jumpInterval = 60 + Math.random() * 120; // Random next jump
+                }
+                
+                // Apply gravity to snake
+                baddie.velocityY += 0.5;
+                baddie.y += baddie.velocityY;
+                
+                // Keep snake on ground level
+                if (baddie.y > this.height - 45) {
+                    baddie.y = this.height - 45;
+                    baddie.velocityY = 0;
                 }
             } else if (baddie.type === 'crocodile') {
                 // Crocodile moves back and forth on platform
