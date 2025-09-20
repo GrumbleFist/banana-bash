@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 15;
+        this.totalImages = 16;
         
         // Player
         this.monkey = {
@@ -60,7 +60,7 @@ class Game {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
             'spike', 'tree', 'cave', 'platform', 'heart', 
-            'background_sky', 'background_ground', 'sun', 'clouds'
+            'background_sky', 'background_ground', 'background_layer', 'sun', 'clouds'
         ];
         
         imageFiles.forEach(filename => {
@@ -721,6 +721,12 @@ class Game {
         // Draw simple solid background for now - no background layers
         this.ctx.fillStyle = '#87CEEB';
         this.ctx.fillRect(0, 0, this.width, this.height);
+        
+        // Draw background_layer for stage 1 only
+        if (this.currentStage === 1 && this.images.background_layer) {
+            // Draw background_layer in the upper portion to avoid covering game elements
+            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height * 0.6);
+        }
         
         // Draw middle layer - sun and clouds
         if (this.images.sun) {
