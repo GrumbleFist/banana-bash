@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 13;
+        this.totalImages = 16;
         
         // Player
         this.monkey = {
@@ -57,7 +57,7 @@ class Game {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
             'spike', 'tree', 'cave', 'platform', 'heart', 
-            'background_sky', 'background_ground'
+            'background_sky', 'background_ground', 'sun', 'clouds'
         ];
         
         imageFiles.forEach(filename => {
@@ -125,12 +125,12 @@ class Game {
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
         
-        // Create ground platform
+        // Create ground platform (50% taller)
         this.platforms.push({
             x: 0,
-            y: this.height - 20,
+            y: this.height - 30,
             width: this.width,
-            height: 20
+            height: 30
         });
         
         // Create starting tree platform
@@ -144,9 +144,9 @@ class Game {
         // Create cave finish line
         this.platforms.push({
             x: this.width - 100,
-            y: this.height - 20,
+            y: this.height - 30,
             width: 100,
-            height: 20
+            height: 30
         });
         
         if (stage === 1) {
@@ -161,19 +161,19 @@ class Game {
     setupStage1() {
         // Add three sets of 3 spikes each, spread across the map
         // First set of 3 spikes (early in level) - closer together
-        this.spikes.push({ x: 150, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 170, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 190, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 150, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 170, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 190, y: this.height - 50, width: 40, height: 20 });
         
         // Second set of 3 spikes (middle of level) - closer together
-        this.spikes.push({ x: 350, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 370, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 390, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 350, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 370, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 390, y: this.height - 50, width: 40, height: 20 });
         
         // Third set of 3 spikes (near the end) - closer together
-        this.spikes.push({ x: 550, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 570, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 590, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 550, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 570, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 590, y: this.height - 50, width: 40, height: 20 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
@@ -191,10 +191,10 @@ class Game {
     
     setupStage2() {
         // Add more spike pits for increased difficulty (keep large)
-        this.spikes.push({ x: 150, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 300, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 500, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 650, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 150, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 300, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 500, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 650, y: this.height - 50, width: 40, height: 20 });
         
         // Add floating platforms (normal size)
         this.platforms.push({ x: 200, y: 250, width: 60, height: 15 });
@@ -234,12 +234,12 @@ class Game {
     
     setupStage3() {
         // Add many spike pits for maximum difficulty (keep large)
-        this.spikes.push({ x: 100, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 200, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 300, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 400, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 500, y: this.height - 40, width: 40, height: 20 });
-        this.spikes.push({ x: 600, y: this.height - 40, width: 40, height: 20 });
+        this.spikes.push({ x: 100, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 200, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 300, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 400, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 500, y: this.height - 50, width: 40, height: 20 });
+        this.spikes.push({ x: 600, y: this.height - 50, width: 40, height: 20 });
         
         // Add multiple floating platforms at different heights (normal size)
         this.platforms.push({ x: 150, y: 300, width: 50, height: 15 });
@@ -593,15 +593,29 @@ class Game {
     }
     
     renderGame() {
-        // Draw background
+        // Draw background (50% bigger to prevent gaps)
         if (this.images.background_sky) {
-            this.ctx.drawImage(this.images.background_sky, 0, 0, this.width, this.height);
+            const bgWidth = this.width * 1.5;
+            const bgHeight = this.height * 1.5;
+            const bgX = (this.width - bgWidth) / 2;
+            const bgY = (this.height - bgHeight) / 2;
+            this.ctx.drawImage(this.images.background_sky, bgX, bgY, bgWidth, bgHeight);
+        }
+        
+        // Draw sun and clouds
+        if (this.images.sun) {
+            this.ctx.drawImage(this.images.sun, this.width - 100, 20, 60, 60);
+        }
+        if (this.images.clouds) {
+            this.ctx.drawImage(this.images.clouds, 50, 30, 120, 60);
+            this.ctx.drawImage(this.images.clouds, 200, 50, 100, 50);
+            this.ctx.drawImage(this.images.clouds, 400, 25, 110, 55);
         }
         
         // Draw platforms
         for (let platform of this.platforms) {
             // Check if this is a ground platform (at the bottom of the screen)
-            const isGroundPlatform = platform.y >= this.height - 30;
+            const isGroundPlatform = platform.y >= this.height - 40;
             
             if (isGroundPlatform && this.images.background_ground) {
                 // Use background_ground.png for ground platforms
@@ -638,6 +652,18 @@ class Game {
                 this.ctx.fillStyle = isGroundPlatform ? '#8B4513' : '#8B4513';
                 this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
             }
+        }
+        
+        // Draw tree on starting platform
+        if (this.images.tree) {
+            this.ctx.drawImage(this.images.tree, 25, 280, 50, 50);
+        } else {
+            this.ctx.fillStyle = '#8B4513';
+            this.ctx.fillRect(35, 300, 20, 30);
+            this.ctx.fillStyle = '#228B22';
+            this.ctx.beginPath();
+            this.ctx.arc(45, 290, 15, 0, Math.PI * 2);
+            this.ctx.fill();
         }
         
         // Draw spikes
