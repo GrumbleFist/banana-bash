@@ -11,6 +11,11 @@ class Game {
         this.currentStage = 1;
         this.maxStages = 3;
         
+        // Image assets
+        this.images = {};
+        this.imagesLoaded = 0;
+        this.totalImages = 13;
+        
         // Player
         this.monkey = {
             x: 50,
@@ -44,7 +49,34 @@ class Game {
         this.gameLoop = this.gameLoop.bind(this);
         
         // Initialize game
-        this.init();
+        this.loadImages();
+    }
+    
+    loadImages() {
+        const imageFiles = [
+            'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
+            'spike', 'tree', 'cave', 'platform', 'heart', 
+            'background_sky', 'background_ground'
+        ];
+        
+        imageFiles.forEach(filename => {
+            const img = new Image();
+            img.onload = () => {
+                this.imagesLoaded++;
+                if (this.imagesLoaded === this.totalImages) {
+                    this.init();
+                }
+            };
+            img.onerror = () => {
+                console.warn(`Failed to load image: assets/${filename}.png`);
+                this.imagesLoaded++;
+                if (this.imagesLoaded === this.totalImages) {
+                    this.init();
+                }
+            };
+            img.src = `assets/${filename}.png`;
+            this.images[filename] = img;
+        });
     }
     
     setupInput() {
@@ -426,7 +458,9 @@ class Game {
         this.ctx.fillStyle = '#87CEEB';
         this.ctx.fillRect(0, 0, this.width, this.height);
         
-        if (this.gameState === 'menu') {
+        if (this.imagesLoaded < this.totalImages) {
+            this.renderLoading();
+        } else if (this.gameState === 'menu') {
             this.renderMenu();
         } else if (this.gameState === 'playing') {
             this.renderGame();
@@ -435,6 +469,35 @@ class Game {
         } else if (this.gameState === 'victory') {
             this.renderVictory();
         }
+    }
+    
+    renderLoading() {
+        this.ctx.fillStyle = '#8B4513';
+        this.ctx.font = '32px Arial';
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText('Loading Banana Bash...', this.width / 2, this.height / 2 - 50);
+        
+        this.ctx.font = '18px Arial';
+        this.ctx.fillText(`Loading assets: ${this.imagesLoaded}/${this.totalImages}`, this.width / 2, this.height / 2);
+        
+        // Draw loading bar
+        const barWidth = 300;
+        const barHeight = 20;
+        const barX = (this.width - barWidth) / 2;
+        const barY = this.height / 2 + 30;
+        
+        this.ctx.fillStyle = '#654321';
+        this.ctx.fillRect(barX, barY, barWidth, barHeight);
+        
+        this.ctx.fillStyle = '#FFD700';
+        const progress = this.imagesLoaded / this.totalImages;
+        this.ctx.fillRect(barX, barY, barWidth * progress, barHeight);
+        
+        this.ctx.fillStyle = '#8B4513';
+        this.ctx.fillRect(barX, barY, barWidth, 2);
+        this.ctx.fillRect(barX, barY + barHeight - 2, barWidth, 2);
+        this.ctx.fillRect(barX, barY, 2, barHeight);
+        this.ctx.fillRect(barX + barWidth - 2, barY, 2, barHeight);
     }
     
     renderMenu() {
@@ -450,63 +513,115 @@ class Game {
         this.ctx.fillText('Press SPACE to start', this.width / 2, 250);
         
         // Draw monkey
-        this.ctx.fillStyle = '#8B4513';
-        this.ctx.fillRect(this.width / 2 - 20, 300, 40, 40);
-        this.ctx.fillStyle = '#FFD700';
-        this.ctx.fillRect(this.width / 2 - 15, 305, 10, 10);
+        if (this.images.monkey) {
+            this.ctx.drawImage(this.images.monkey, this.width / 2 - 20, 300, 40, 40);
+        } else {
+            this.ctx.fillStyle = '#8B4513';
+            this.ctx.fillRect(this.width / 2 - 20, 300, 40, 40);
+            this.ctx.fillStyle = '#FFD700';
+            this.ctx.fillRect(this.width / 2 - 15, 305, 10, 10);
+        }
     }
     
     renderGame() {
+        // Draw background
+        if (this.images.background_sky) {
+            this.ctx.drawImage(this.images.background_sky, 0, 0, this.width, this.height);
+        }
+        
         // Draw platforms
-        this.ctx.fillStyle = '#8B4513';
         for (let platform of this.platforms) {
-            this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+            if (this.images.platform) {
+                // Tile the platform image if it's smaller than the platform
+                const tileWidth = 100;
+                const tileHeight = 20;
+                for (let x = 0; x < platform.width; x += tileWidth) {
+                    for (let y = 0; y < platform.height; y += tileHeight) {
+                        this.ctx.drawImage(
+                            this.images.platform, 
+                            platform.x + x, 
+                            platform.y + y, 
+                            Math.min(tileWidth, platform.width - x), 
+                            Math.min(tileHeight, platform.height - y)
+                        );
+                    }
+                }
+            } else {
+                this.ctx.fillStyle = '#8B4513';
+                this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+            }
         }
         
         // Draw spikes
-        this.ctx.fillStyle = '#FF0000';
         for (let spike of this.spikes) {
-            this.ctx.fillRect(spike.x, spike.y, spike.width, spike.height);
+            if (this.images.spike) {
+                this.ctx.drawImage(this.images.spike, spike.x, spike.y, spike.width, spike.height);
+            } else {
+                this.ctx.fillStyle = '#FF0000';
+                this.ctx.fillRect(spike.x, spike.y, spike.width, spike.height);
+            }
         }
         
         // Draw baddies
         for (let baddie of this.baddies) {
-            if (baddie.type === 'eagle') {
-                this.ctx.fillStyle = '#8B4513';
-            } else if (baddie.type === 'snake') {
-                this.ctx.fillStyle = '#228B22';
-            } else if (baddie.type === 'crocodile') {
-                this.ctx.fillStyle = '#006400';
+            if (baddie.type === 'eagle' && this.images.eagle) {
+                this.ctx.drawImage(this.images.eagle, baddie.x, baddie.y, baddie.width, baddie.height);
+            } else if (baddie.type === 'snake' && this.images.snake) {
+                this.ctx.drawImage(this.images.snake, baddie.x, baddie.y, baddie.width, baddie.height);
+            } else if (baddie.type === 'crocodile' && this.images.crocodile) {
+                this.ctx.drawImage(this.images.crocodile, baddie.x, baddie.y, baddie.width, baddie.height);
+            } else {
+                // Fallback to colored rectangles
+                if (baddie.type === 'eagle') {
+                    this.ctx.fillStyle = '#8B4513';
+                } else if (baddie.type === 'snake') {
+                    this.ctx.fillStyle = '#228B22';
+                } else if (baddie.type === 'crocodile') {
+                    this.ctx.fillStyle = '#006400';
+                }
+                this.ctx.fillRect(baddie.x, baddie.y, baddie.width, baddie.height);
             }
-            this.ctx.fillRect(baddie.x, baddie.y, baddie.width, baddie.height);
         }
         
         // Draw projectiles
-        this.ctx.fillStyle = '#FFFFFF';
         for (let projectile of this.projectiles) {
-            this.ctx.fillRect(projectile.x, projectile.y, projectile.width, projectile.height);
+            if (projectile.type === 'egg' && this.images.egg) {
+                this.ctx.drawImage(this.images.egg, projectile.x, projectile.y, projectile.width, projectile.height);
+            } else {
+                this.ctx.fillStyle = '#FFFFFF';
+                this.ctx.fillRect(projectile.x, projectile.y, projectile.width, projectile.height);
+            }
         }
         
         // Draw collectibles
         for (let collectible of this.collectibles) {
-            if (collectible.type === 'banana') {
+            if (collectible.type === 'banana' && this.images.banana) {
+                this.ctx.drawImage(this.images.banana, collectible.x, collectible.y, collectible.width, collectible.height);
+            } else if (collectible.type === 'banana') {
                 this.ctx.fillStyle = '#FFD700';
                 this.ctx.fillRect(collectible.x, collectible.y, collectible.width, collectible.height);
-                // Add banana tip
                 this.ctx.fillStyle = '#8B4513';
                 this.ctx.fillRect(collectible.x + 2, collectible.y + 2, 3, 3);
             }
         }
         
         // Draw monkey
-        this.ctx.fillStyle = '#8B4513';
-        this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+        if (this.images.monkey) {
+            this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+        } else {
+            this.ctx.fillStyle = '#8B4513';
+            this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+        }
         
         // Draw cave
-        this.ctx.fillStyle = '#654321';
-        this.ctx.fillRect(this.width - 100, this.height - 60, 80, 40);
-        this.ctx.fillStyle = '#000000';
-        this.ctx.fillRect(this.width - 90, this.height - 50, 60, 20);
+        if (this.images.cave) {
+            this.ctx.drawImage(this.images.cave, this.width - 100, this.height - 60, 80, 60);
+        } else {
+            this.ctx.fillStyle = '#654321';
+            this.ctx.fillRect(this.width - 100, this.height - 60, 80, 40);
+            this.ctx.fillStyle = '#000000';
+            this.ctx.fillRect(this.width - 90, this.height - 50, 60, 20);
+        }
         
         // Draw UI
         this.renderUI();
@@ -527,8 +642,20 @@ class Game {
         
         // Draw health hearts
         for (let i = 0; i < this.monkey.maxHealth; i++) {
-            this.ctx.fillStyle = i < this.monkey.health ? '#FF0000' : '#666666';
-            this.ctx.fillRect(150 + i * 25, 15, 20, 20);
+            if (this.images.heart) {
+                if (i < this.monkey.health) {
+                    this.ctx.drawImage(this.images.heart, 150 + i * 25, 15, 20, 20);
+                } else {
+                    // Draw grayed out heart
+                    this.ctx.save();
+                    this.ctx.globalAlpha = 0.3;
+                    this.ctx.drawImage(this.images.heart, 150 + i * 25, 15, 20, 20);
+                    this.ctx.restore();
+                }
+            } else {
+                this.ctx.fillStyle = i < this.monkey.health ? '#FF0000' : '#666666';
+                this.ctx.fillRect(150 + i * 25, 15, 20, 20);
+            }
         }
     }
     
