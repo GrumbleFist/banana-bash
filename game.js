@@ -589,8 +589,26 @@ class Game {
         
         // Draw platforms
         for (let platform of this.platforms) {
-            if (this.images.platform) {
-                // Tile the platform image if it's smaller than the platform
+            // Check if this is a ground platform (at the bottom of the screen)
+            const isGroundPlatform = platform.y >= this.height - 30;
+            
+            if (isGroundPlatform && this.images.background_ground) {
+                // Use background_ground.png for ground platforms
+                const tileWidth = 800;
+                const tileHeight = 100;
+                for (let x = 0; x < platform.width; x += tileWidth) {
+                    for (let y = 0; y < platform.height; y += tileHeight) {
+                        this.ctx.drawImage(
+                            this.images.background_ground, 
+                            platform.x + x, 
+                            platform.y + y, 
+                            Math.min(tileWidth, platform.width - x), 
+                            Math.min(tileHeight, platform.height - y)
+                        );
+                    }
+                }
+            } else if (this.images.platform) {
+                // Use platform.png for floating platforms
                 const tileWidth = 100;
                 const tileHeight = 20;
                 for (let x = 0; x < platform.width; x += tileWidth) {
@@ -605,7 +623,8 @@ class Game {
                     }
                 }
             } else {
-                this.ctx.fillStyle = '#8B4513';
+                // Fallback to colored rectangles
+                this.ctx.fillStyle = isGroundPlatform ? '#8B4513' : '#8B4513';
                 this.ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
             }
         }
