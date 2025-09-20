@@ -724,8 +724,8 @@ class Game {
         
         // Draw background_layer for stage 1 only
         if (this.currentStage === 1 && this.images.background_layer) {
-            // Draw background_layer in the upper portion to avoid covering game elements
-            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height * 0.6);
+            // Draw background_layer covering full screen height
+            this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height);
         }
         
         // Draw middle layer - sun and clouds
