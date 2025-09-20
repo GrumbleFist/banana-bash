@@ -126,7 +126,7 @@ class Game {
         
         // Reset monkey position (on ground since no starting platform)
         this.monkey.x = 50;
-        this.monkey.y = this.height - 45 - this.monkey.height; // On ground level
+        this.monkey.y = this.height - 45 - this.monkey.height; // Feet on ground level
         this.monkey.velocityX = 0;
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
@@ -445,7 +445,14 @@ class Game {
             }
         }
         
-        // Check if monkey falls off screen
+        // Keep monkey above ground level
+        if (this.monkey.y > this.height - 45 - this.monkey.height) {
+            this.monkey.y = this.height - 45 - this.monkey.height;
+            this.monkey.velocityY = 0;
+            this.monkey.onGround = true;
+        }
+        
+        // Check if monkey falls off screen (safety check)
         if (this.monkey.y > this.height) {
             this.takeDamage();
         }
@@ -744,7 +751,7 @@ class Game {
         // Draw platforms
         for (let platform of this.platforms) {
             // Check if this is a ground platform (at the bottom of the screen)
-            const isGroundPlatform = platform.y >= this.height - 55;
+            const isGroundPlatform = platform.y >= this.height - 45;
             
             if (isGroundPlatform && this.images.background_ground) {
                 // Use background_ground.png for ground platforms
