@@ -118,9 +118,9 @@ class Game {
         this.collectibles = [];
         this.spikes = [];
         
-        // Reset monkey position
+        // Reset monkey position (on ground since no starting platform)
         this.monkey.x = 50;
-        this.monkey.y = 300;
+        this.monkey.y = this.height - 30 - this.monkey.height; // On ground level
         this.monkey.velocityX = 0;
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
@@ -133,13 +133,7 @@ class Game {
             height: 30
         });
         
-        // Create starting tree platform
-        this.platforms.push({
-            x: 30,
-            y: 320,
-            width: 60,
-            height: 20
-        });
+        // Starting tree platform removed for easier banana collection
         
         // Create cave finish line
         this.platforms.push({
@@ -654,17 +648,7 @@ class Game {
             }
         }
         
-        // Draw tree on starting platform
-        if (this.images.tree) {
-            this.ctx.drawImage(this.images.tree, 25, 280, 50, 50);
-        } else {
-            this.ctx.fillStyle = '#8B4513';
-            this.ctx.fillRect(35, 300, 20, 30);
-            this.ctx.fillStyle = '#228B22';
-            this.ctx.beginPath();
-            this.ctx.arc(45, 290, 15, 0, Math.PI * 2);
-            this.ctx.fill();
-        }
+        // Tree removed since no starting platform
         
         // Draw spikes
         for (let spike of this.spikes) {
