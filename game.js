@@ -327,12 +327,12 @@ class Game {
     setupStage3() {
         // Copy stage 1 layout but replace spikes with crocodiles, platforms, and boulders
         
-        // Add three crocodiles in the same positions as stage 1 spikes
+        // Add three crocodiles in the same positions as stage 1 spikes (200% bigger)
         this.baddies.push({
             x: 150,
             y: this.height - 45,
-            width: 40,
-            height: 40,
+            width: 80,
+            height: 80,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
@@ -340,8 +340,8 @@ class Game {
         this.baddies.push({
             x: 350,
             y: this.height - 45,
-            width: 40,
-            height: 40,
+            width: 80,
+            height: 80,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
@@ -349,51 +349,51 @@ class Game {
         this.baddies.push({
             x: 550,
             y: this.height - 45,
-            width: 40,
-            height: 40,
+            width: 80,
+            height: 80,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
         });
         
-        // Add platforms above each crocodile
-        this.platforms.push({ x: 140, y: this.height - 120, width: 60, height: 15 });
-        this.platforms.push({ x: 340, y: this.height - 120, width: 60, height: 15 });
-        this.platforms.push({ x: 540, y: this.height - 120, width: 60, height: 15 });
+        // Add platforms above the front half of each crocodile
+        this.platforms.push({ x: 150, y: this.height - 120, width: 40, height: 15 });
+        this.platforms.push({ x: 350, y: this.height - 120, width: 40, height: 15 });
+        this.platforms.push({ x: 550, y: this.height - 120, width: 40, height: 15 });
         
-        // Add boulders on each platform
+        // Add boulders on the right side of each platform
         this.boulders.push({
-            x: 150,
+            x: 170,
             y: this.height - 140,
             width: 30,
             height: 30,
             velocityX: 0,
             velocityY: 0,
             onPlatform: true,
-            platformX: 140,
-            platformWidth: 60
+            platformX: 150,
+            platformWidth: 40
         });
         this.boulders.push({
-            x: 350,
+            x: 370,
             y: this.height - 140,
             width: 30,
             height: 30,
             velocityX: 0,
             velocityY: 0,
             onPlatform: true,
-            platformX: 340,
-            platformWidth: 60
+            platformX: 350,
+            platformWidth: 40
         });
         this.boulders.push({
-            x: 550,
+            x: 570,
             y: this.height - 140,
             width: 30,
             height: 30,
             velocityX: 0,
             velocityY: 0,
             onPlatform: true,
-            platformX: 540,
-            platformWidth: 60
+            platformX: 550,
+            platformWidth: 40
         });
         
         // Add eagle baddie (same as stage 1)
@@ -474,6 +474,19 @@ class Game {
                     this.monkey.velocityY = 0;
                     this.monkey.onGround = true;
                 }
+            }
+        }
+        
+        // Check boulder collisions to prevent monkey from moving through them
+        for (let boulder of this.boulders) {
+            if (this.checkCollision(this.monkey, boulder)) {
+                // Push monkey back from boulder
+                if (this.monkey.velocityX > 0) { // Moving right
+                    this.monkey.x = boulder.x - this.monkey.width;
+                } else if (this.monkey.velocityX < 0) { // Moving left
+                    this.monkey.x = boulder.x + boulder.width;
+                }
+                this.monkey.velocityX = 0;
             }
         }
         
@@ -836,8 +849,8 @@ class Game {
             // Check if this is a ground platform (at the bottom of the screen)
             const isGroundPlatform = platform.y >= this.height - 45;
             
-            if (isGroundPlatform && this.images.background_ground) {
-                // Use background_ground.png for ground platforms
+            if (isGroundPlatform && this.images.background_ground && this.currentStage !== 3) {
+                // Use background_ground.png for ground platforms (except stage 3 - lake scene)
                 const tileWidth = 800;
                 const tileHeight = 100;
                 for (let x = 0; x < platform.width; x += tileWidth) {
