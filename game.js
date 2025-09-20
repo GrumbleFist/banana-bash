@@ -154,20 +154,20 @@ class Game {
     
     setupStage1() {
         // Add three sets of 3 spikes each, spread across the map
-        // First set of 3 spikes (early in level) - closer together
-        this.spikes.push({ x: 150, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 170, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 190, y: this.height - 65, width: 40, height: 20 });
+        // First set of 3 spikes (early in level) - closer together, 100% taller, touching bottom
+        this.spikes.push({ x: 150, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 170, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 190, y: this.height - 40, width: 40, height: 40 });
         
-        // Second set of 3 spikes (middle of level) - closer together
-        this.spikes.push({ x: 350, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 370, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 390, y: this.height - 65, width: 40, height: 20 });
+        // Second set of 3 spikes (middle of level) - closer together, 100% taller, touching bottom
+        this.spikes.push({ x: 350, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 370, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 390, y: this.height - 40, width: 40, height: 40 });
         
-        // Third set of 3 spikes (near the end) - closer together
-        this.spikes.push({ x: 550, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 570, y: this.height - 65, width: 40, height: 20 });
-        this.spikes.push({ x: 590, y: this.height - 65, width: 40, height: 20 });
+        // Third set of 3 spikes (near the end) - closer together, 100% taller, touching bottom
+        this.spikes.push({ x: 550, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 570, y: this.height - 40, width: 40, height: 40 });
+        this.spikes.push({ x: 590, y: this.height - 40, width: 40, height: 40 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
@@ -660,13 +660,26 @@ class Game {
         
         // Tree removed since no starting platform
         
-        // Draw spikes
+        // Draw spikes - triangular shape for better appearance
         for (let spike of this.spikes) {
             if (this.images.spike) {
                 this.ctx.drawImage(this.images.spike, spike.x, spike.y, spike.width, spike.height);
             } else {
+                // Draw triangular spikes
+                this.ctx.fillStyle = '#8B4513'; // Brown base
+                this.ctx.fillRect(spike.x, spike.y + spike.height - 8, spike.width, 8);
+                
+                // Draw triangular spike points
                 this.ctx.fillStyle = '#FF0000';
-                this.ctx.fillRect(spike.x, spike.y, spike.width, spike.height);
+                for (let i = 0; i < 3; i++) {
+                    const spikeX = spike.x + 5 + i * 12;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(spikeX, spike.y + spike.height - 8);
+                    this.ctx.lineTo(spikeX + 6, spike.y);
+                    this.ctx.lineTo(spikeX + 12, spike.y + spike.height - 8);
+                    this.ctx.closePath();
+                    this.ctx.fill();
+                }
             }
         }
         
