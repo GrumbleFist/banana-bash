@@ -598,16 +598,7 @@ class Game {
     }
     
     renderGame() {
-        // Draw back layer - sky background (50% bigger to prevent gaps)
-        if (this.images.background_sky) {
-            const bgWidth = this.width * 1.5;
-            const bgHeight = this.height * 1.5;
-            const bgX = (this.width - bgWidth) / 2;
-            const bgY = (this.height - bgHeight) / 2;
-            this.ctx.drawImage(this.images.background_sky, bgX, bgY, bgWidth, bgHeight);
-        }
-        
-        // Draw new back layer - distant mountains and landscape
+        // Draw back layer - distant mountains and landscape (behind everything)
         if (this.images.background_layer) {
             this.ctx.drawImage(this.images.background_layer, 0, 0, this.width, this.height);
         }
