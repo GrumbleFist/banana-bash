@@ -413,25 +413,25 @@ class Game {
     }
     
     checkCollisions() {
-        // Check spike collisions
+        // Check spike collisions (tight collision)
         for (let spike of this.spikes) {
-            if (this.checkCollision(this.monkey, spike)) {
+            if (this.checkCollisionTight(this.monkey, spike)) {
                 this.takeDamage();
             }
         }
         
-        // Check projectile collisions
+        // Check projectile collisions (tight collision)
         for (let i = this.projectiles.length - 1; i >= 0; i--) {
             let projectile = this.projectiles[i];
-            if (this.checkCollision(this.monkey, projectile)) {
+            if (this.checkCollisionTight(this.monkey, projectile)) {
                 this.takeDamage();
                 this.projectiles.splice(i, 1);
             }
         }
         
-        // Check baddie collisions
+        // Check baddie collisions (tight collision)
         for (let baddie of this.baddies) {
-            if (this.checkCollision(this.monkey, baddie)) {
+            if (this.checkCollisionTight(this.monkey, baddie)) {
                 this.takeDamage();
             }
         }
@@ -447,7 +447,15 @@ class Game {
     }
     
     checkCollision(rect1, rect2) {
-        // Tighter collision detection with 2px buffer for more precise gameplay
+        // Standard collision detection for platforms, tighter for enemies/obstacles
+        return rect1.x < rect2.x + rect2.width &&
+               rect1.x + rect1.width > rect2.x &&
+               rect1.y < rect2.y + rect2.height &&
+               rect1.y + rect1.height > rect2.y;
+    }
+    
+    checkCollisionTight(rect1, rect2) {
+        // Tighter collision detection with 2px buffer for enemies and obstacles
         const buffer = 2;
         return rect1.x + buffer < rect2.x + rect2.width - buffer &&
                rect1.x + rect1.width - buffer > rect2.x + buffer &&
