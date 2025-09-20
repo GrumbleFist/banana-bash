@@ -31,7 +31,10 @@ class Game {
             health: 2,
             maxHealth: 2,
             lives: 2,
-            maxLives: 2
+            maxLives: 2,
+            invulnerable: false,
+            invulnerableTime: 0,
+            flashTime: 0
         };
         
         // Game objects
@@ -107,6 +110,9 @@ class Game {
         this.gameState = 'playing';
         this.monkey.health = this.monkey.maxHealth;
         this.monkey.lives = this.monkey.maxLives;
+        this.monkey.invulnerable = false;
+        this.monkey.invulnerableTime = 0;
+        this.monkey.flashTime = 0;
         this.setupStage(this.currentStage);
     }
     
@@ -304,6 +310,17 @@ class Game {
     }
     
     updateMonkey(deltaTime) {
+        // Update invulnerability
+        if (this.monkey.invulnerable) {
+            this.monkey.invulnerableTime--;
+            this.monkey.flashTime++;
+            
+            if (this.monkey.invulnerableTime <= 0) {
+                this.monkey.invulnerable = false;
+                this.monkey.flashTime = 0;
+            }
+        }
+        
         // Handle input
         if (this.keys['KeyA'] || this.keys['ArrowLeft']) {
             this.monkey.velocityX = -this.monkey.speed;
@@ -464,15 +481,21 @@ class Game {
     }
     
     takeDamage() {
+        if (this.monkey.invulnerable) return;
+        
         this.monkey.health--;
+        this.monkey.invulnerable = true;
+        this.monkey.invulnerableTime = 120; // 2 seconds at 60fps
+        this.monkey.flashTime = 0;
+        
         if (this.monkey.health <= 0) {
             this.monkey.lives--;
-            this.monkey.health = this.monkey.maxHealth;
             if (this.monkey.lives <= 0) {
                 this.gameState = 'gameOver';
             } else {
                 // Restart level
-                this.setupStage(this.currentStage);
+                this.monkey.health = this.monkey.maxHealth;
+                this.startLevel();
             }
         }
     }
@@ -726,12 +749,14 @@ class Game {
             }
         }
         
-        // Draw monkey
-        if (this.images.monkey) {
-            this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
-        } else {
-            this.ctx.fillStyle = '#8B4513';
-            this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+        // Draw monkey with flashing effect when invulnerable
+        if (!this.monkey.invulnerable || Math.floor(this.monkey.flashTime / 10) % 2 === 0) {
+            if (this.images.monkey) {
+                this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+            } else {
+                this.ctx.fillStyle = '#8B4513';
+                this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+            }
         }
         
         // Draw cave (keep large)
