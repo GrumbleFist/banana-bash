@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 15;
+        this.totalImages = 16;
         
         // Player
         this.monkey = {
@@ -57,7 +57,7 @@ class Game {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
             'spike', 'tree', 'cave', 'platform', 'heart', 
-            'background_sky', 'background_ground', 'sun', 'clouds'
+            'background_sky', 'background_ground', 'background_layer', 'sun', 'clouds'
         ];
         
         imageFiles.forEach(filename => {
