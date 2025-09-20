@@ -861,7 +861,19 @@ class Game {
         // Draw monkey with flashing effect when invulnerable
         if (!this.monkey.invulnerable || Math.floor(this.monkey.flashTime / 10) % 2 === 0) {
             if (this.images.monkey) {
-                this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+                // Check if monkey is moving left to flip the image
+                const isMovingLeft = this.monkey.velocityX < 0;
+                
+                if (isMovingLeft) {
+                    // Flip image horizontally when moving left
+                    this.ctx.save();
+                    this.ctx.scale(-1, 1);
+                    this.ctx.drawImage(this.images.monkey, -(this.monkey.x + this.monkey.width), this.monkey.y, this.monkey.width, this.monkey.height);
+                    this.ctx.restore();
+                } else {
+                    // Normal image when moving right or stationary
+                    this.ctx.drawImage(this.images.monkey, this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
+                }
             } else {
                 this.ctx.fillStyle = '#8B4513';
                 this.ctx.fillRect(this.monkey.x, this.monkey.y, this.monkey.width, this.monkey.height);
