@@ -46,10 +46,11 @@ Navigate through three stages, avoid enemies and obstacles, collect bananas, and
 - **Difficulty**: Intermediate
 
 ### Stage 3: Crocodile's Swamp
-- **Enemy**: Crocodiles that move between multiple platforms
+- **Enemy**: Crocodiles (170x56px) positioned on the ground with platforms above them
 - **Attack**: Direct contact damage
-- **Obstacles**: Six spike pits and multiple floating platforms at various heights
-- **Collectibles**: Five bananas scattered across platforms
+- **Obstacles**: Three crocodiles with platforms above them and pushable boulders
+- **Collectibles**: Three bananas positioned above the platforms
+- **Special**: Boulder-pushing mechanics - push boulders off platforms onto crocodiles
 - **Difficulty**: Expert
 
 ## Game Assets
@@ -60,7 +61,7 @@ The game includes the following visual assets (currently rendered as colored rec
 - **monkey.png** (50x50px) - The main character, brown with black eyes and mouth
 - **eagle.png** (60x40px) - Flying enemy with brown body and orange beak
 - **snake.png** (50x50px) - Green snake with red tongue and body patterns
-- **crocodile.png** (55x55px) - Dark green crocodile with white teeth
+- **crocodile.png** (170x56px) - Dark green crocodile with white teeth, elongated for Stage 3
 
 ### Collectible Assets
 - **banana.png** (25x35px) - Golden banana with brown tip
@@ -71,6 +72,7 @@ The game includes the following visual assets (currently rendered as colored rec
 - **tree.png** (50x50px) - Green tree with brown trunk and layered leaves
 - **cave.png** (80x60px) - Brown cave entrance with black opening
 - **platform.png** (100x20px) - Brown wooden platform with texture
+- **boulder.png** (30x30px) - Gray boulder for Stage 3 pushing mechanics
 
 ### UI Assets
 - **heart.png** (20x20px) - Red heart shape for health display
@@ -79,6 +81,8 @@ The game includes the following visual assets (currently rendered as colored rec
 - **background_sky.png** (800x400px) - Sky gradient with white clouds
 - **background_ground.png** (800x100px) - Brown ground with green grass and texture
 - **background_layer.png** (800x400px) - Additional background layer for Stage 1 only
+- **jungle_background.png** (800x400px) - Jungle-themed background for Stage 2
+- **waterfall_background.png** (800x400px) - Waterfall-themed background for Stage 3
 - **sun.png** (100x100px) - Happy sun with rays and face
 - **clouds.png** (300x150px) - Multiple fluffy white clouds
 
@@ -107,6 +111,9 @@ Banana Bash/
 │   ├── background_sky.png
 │   ├── background_ground.png
 │   ├── background_layer.png
+│   ├── jungle_background.png
+│   ├── waterfall_background.png
+│   ├── boulder.png
 │   ├── sun.png
 │   └── clouds.png
 └── README.md               # This documentation file
@@ -155,9 +162,12 @@ Banana Bash/
 - **Invulnerability System**: 2-second invulnerability with flashing effect after taking damage
 - **Improved Damage System**: Single heart loss instead of instant death
 - **Stage 2 Redesign**: Replaced with Stage 1 layout using jumping snakes instead of spikes
+- **Stage 3 Redesign**: Crocodiles with platforms and pushable boulders
 - **Snake AI**: Random jumping behavior with 1-3 second intervals
+- **Boulder Mechanics**: Push boulders off platforms onto crocodiles
 - **Enhanced Spikes**: 100% taller spikes (40px height) with triangular appearance
 - **Background Layer**: Reintroduced background_layer.png for Stage 1 visual enhancement
+- **Monkey Direction Flipping**: Monkey image flips when changing direction
 
 ### Visual Enhancements
 - **Tree Assets**: Added beautiful tree on starting platform with layered green leaves
@@ -166,13 +176,17 @@ Banana Bash/
 - **Expanded Background**: Sky background 50% larger to prevent edge gaps
 - **Improved Character Sizes**: All characters and enemies are larger for better visibility
 - **Stage 1 Spike Layout**: Three sets of 3 spikes each, spread strategically across the level
+- **Stage-Specific Backgrounds**: Jungle background for Stage 2, waterfall background for Stage 3
+- **Crocodile Size Optimization**: Final size 170x56px for optimal gameplay balance
 
 ### Technical Improvements
-- **Asset Loading**: Updated to include all visual elements (16 total assets)
+- **Asset Loading**: Updated to include all visual elements (19 total assets)
 - **Collision Detection**: Dual system - standard AABB for platforms, tight collision for enemies
 - **Rendering Optimization**: Enhanced background rendering with proper scaling
 - **Visual Polish**: Professional appearance with atmospheric elements
 - **Invulnerability Mechanics**: Timer-based system with visual feedback
+- **Boulder Physics**: Gravity, platform collision, and pushing mechanics
+- **Stage-Specific Rendering**: Different backgrounds and mechanics per stage
 
 ## Game Features
 
