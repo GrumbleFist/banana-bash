@@ -338,11 +338,11 @@ class Game {
     setupStage3() {
         // Copy stage 1 layout but replace spikes with crocodiles, platforms, and boulders
         
-        // Add three crocodiles in the same positions as stage 1 spikes (30% smaller, 1/3% longer - 113x112px)
+        // Add three crocodiles in the same positions as stage 1 spikes (two times longer - 226x112px)
         this.baddies.push({
             x: 150,
             y: this.height - 112,
-            width: 113,
+            width: 226,
             height: 112,
             velocityX: 0,
             velocityY: 0,
@@ -351,7 +351,7 @@ class Game {
         this.baddies.push({
             x: 350,
             y: this.height - 112,
-            width: 113,
+            width: 226,
             height: 112,
             velocityX: 0,
             velocityY: 0,
@@ -360,7 +360,7 @@ class Game {
         this.baddies.push({
             x: 550,
             y: this.height - 112,
-            width: 113,
+            width: 226,
             height: 112,
             velocityX: 0,
             velocityY: 0,
