@@ -33,7 +33,7 @@ Navigate through three stages, avoid enemies and obstacles, collect bananas, and
 ### Stage 1: Eagle's Domain
 - **Enemy**: Eagle that flies at the top of the screen
 - **Attack**: Drops eggs that fall toward the monkey
-- **Obstacles**: Three spike pits to jump over
+- **Obstacles**: Three sets of 3 spikes each (9 total spikes) spread across the level
 - **Difficulty**: Beginner
 
 ### Stage 2: Snake's Lair
@@ -55,18 +55,18 @@ Navigate through three stages, avoid enemies and obstacles, collect bananas, and
 The game includes the following visual assets (currently rendered as colored rectangles with basic shapes):
 
 ### Character Assets
-- **monkey.png** (40x40px) - The main character, brown with black eyes and mouth
-- **eagle.png** (50x30px) - Flying enemy with brown body and orange beak
-- **snake.png** (40x40px) - Green snake with red tongue and body patterns
-- **crocodile.png** (45x45px) - Dark green crocodile with white teeth
+- **monkey.png** (50x50px) - The main character, brown with black eyes and mouth
+- **eagle.png** (60x40px) - Flying enemy with brown body and orange beak
+- **snake.png** (50x50px) - Green snake with red tongue and body patterns
+- **crocodile.png** (55x55px) - Dark green crocodile with white teeth
 
 ### Collectible Assets
-- **banana.png** (20x30px) - Golden banana with brown tip
-- **egg.png** (15x15px) - White egg with subtle shell pattern
+- **banana.png** (25x35px) - Golden banana with brown tip
+- **egg.png** (20x20px) - White egg with subtle shell pattern
 
 ### Environment Assets
 - **spike.png** (40x20px) - Red spikes on brown base
-- **tree.png** (60x80px) - Green tree with brown trunk and branches
+- **tree.png** (50x50px) - Green tree with brown trunk and layered leaves
 - **cave.png** (80x60px) - Brown cave entrance with black opening
 - **platform.png** (100x20px) - Brown wooden platform with texture
 
@@ -76,6 +76,8 @@ The game includes the following visual assets (currently rendered as colored rec
 ### Background Assets
 - **background_sky.png** (800x400px) - Sky gradient with white clouds
 - **background_ground.png** (800x100px) - Brown ground with green grass and texture
+- **sun.png** (100x100px) - Happy sun with rays and face
+- **clouds.png** (300x150px) - Multiple fluffy white clouds
 
 ## File Structure
 
@@ -100,7 +102,9 @@ Banana Bash/
 │   ├── platform.png
 │   ├── heart.png
 │   ├── background_sky.png
-│   └── background_ground.png
+│   ├── background_ground.png
+│   ├── sun.png
+│   └── clouds.png
 └── README.md               # This documentation file
 ```
 
@@ -141,6 +145,22 @@ Banana Bash/
 - Run `node generate_assets.js` to generate all assets
 - Creates high-quality PNG files in the assets directory
 
+## Recent Updates
+
+### Visual Enhancements (Latest)
+- **Tree Assets**: Added beautiful tree on starting platform with layered green leaves
+- **Sun & Clouds**: Happy sun with rays and multiple fluffy clouds across all levels
+- **Enhanced Ground**: Made ground 50% taller (30px height) for better visual presence
+- **Expanded Background**: Sky background 50% larger to prevent edge gaps
+- **Improved Character Sizes**: All characters and enemies are larger for better visibility
+- **Stage 1 Spike Layout**: Three sets of 3 spikes each, spread strategically across the level
+
+### Technical Improvements
+- **Asset Loading**: Updated to include new visual elements (tree, sun, clouds)
+- **Collision Detection**: Adjusted for taller ground platforms
+- **Rendering Optimization**: Enhanced background rendering with proper scaling
+- **Visual Polish**: Professional appearance with atmospheric elements
+
 ## Game Features
 
 ### Core Mechanics
@@ -155,6 +175,9 @@ Banana Bash/
 - **UI Display**: Health hearts, lives counter, stage indicator
 - **Enemy AI**: Different movement patterns for each enemy type
 - **Platform Mechanics**: Ground platforms and floating platforms
+- **Atmospheric Elements**: Sun, clouds, and trees for enhanced visuals
+- **Enhanced Ground**: 50% taller ground platforms for better visual presence
+- **Expanded Background**: 50% larger sky background to prevent edge gaps
 
 ### Audio (Future Enhancement)
 - Background music for each stage
@@ -211,6 +234,8 @@ Banana Bash/
 - Consistent color palette for cohesive visual design
 - Optimized sizes for web performance
 - Transparent backgrounds where appropriate
+- Enhanced character visibility with larger sizes
+- Atmospheric elements (sun, clouds, trees) for immersive gameplay
 
 ## Credits
 
