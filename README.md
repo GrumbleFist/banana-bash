@@ -23,7 +23,8 @@ Navigate through three stages, avoid enemies and obstacles, collect bananas, and
 
 ### Health & Lives System
 - The monkey starts with **2 health points** and **2 lives**
-- Taking damage reduces health by 1
+- Taking damage reduces health by 1 and triggers **2-second invulnerability**
+- **Invulnerability Frames**: Monkey flashes during invulnerability period
 - When health reaches 0, the monkey loses a life and restarts the current level
 - When all lives are lost, it's Game Over
 - Complete all three stages to achieve Victory!
@@ -37,10 +38,11 @@ Navigate through three stages, avoid enemies and obstacles, collect bananas, and
 - **Difficulty**: Beginner
 
 ### Stage 2: Snake's Lair
-- **Enemy**: Snakes that patrol floating platforms
-- **Attack**: Direct contact damage
-- **Obstacles**: Four spike pits and floating platforms
-- **Collectibles**: Three bananas on platforms
+- **Enemy**: Snakes that jump randomly from ground positions
+- **Attack**: Direct contact damage with unpredictable timing
+- **Obstacles**: Nine snakes in three sets of 3, positioned under bananas
+- **Collectibles**: Three bananas positioned above the snakes
+- **Special**: Same layout as Stage 1 but with jumping snakes instead of spikes
 - **Difficulty**: Intermediate
 
 ### Stage 3: Crocodile's Swamp
@@ -65,7 +67,7 @@ The game includes the following visual assets (currently rendered as colored rec
 - **egg.png** (20x20px) - White egg with subtle shell pattern
 
 ### Environment Assets
-- **spike.png** (40x20px) - Red spikes on brown base
+- **spike.png** (40x40px) - Red triangular spikes on brown base, 100% taller
 - **tree.png** (50x50px) - Green tree with brown trunk and layered leaves
 - **cave.png** (80x60px) - Brown cave entrance with black opening
 - **platform.png** (100x20px) - Brown wooden platform with texture
@@ -76,6 +78,7 @@ The game includes the following visual assets (currently rendered as colored rec
 ### Background Assets
 - **background_sky.png** (800x400px) - Sky gradient with white clouds
 - **background_ground.png** (800x100px) - Brown ground with green grass and texture
+- **background_layer.png** (800x400px) - Additional background layer for Stage 1 only
 - **sun.png** (100x100px) - Happy sun with rays and face
 - **clouds.png** (300x150px) - Multiple fluffy white clouds
 
@@ -103,6 +106,7 @@ Banana Bash/
 │   ├── heart.png
 │   ├── background_sky.png
 │   ├── background_ground.png
+│   ├── background_layer.png
 │   ├── sun.png
 │   └── clouds.png
 └── README.md               # This documentation file
@@ -147,37 +151,48 @@ Banana Bash/
 
 ## Recent Updates
 
-### Visual Enhancements (Latest)
+### Gameplay Enhancements (Latest)
+- **Invulnerability System**: 2-second invulnerability with flashing effect after taking damage
+- **Improved Damage System**: Single heart loss instead of instant death
+- **Stage 2 Redesign**: Replaced with Stage 1 layout using jumping snakes instead of spikes
+- **Snake AI**: Random jumping behavior with 1-3 second intervals
+- **Enhanced Spikes**: 100% taller spikes (40px height) with triangular appearance
+- **Background Layer**: Reintroduced background_layer.png for Stage 1 visual enhancement
+
+### Visual Enhancements
 - **Tree Assets**: Added beautiful tree on starting platform with layered green leaves
 - **Sun & Clouds**: Happy sun with rays and multiple fluffy clouds across all levels
-- **Enhanced Ground**: Made ground 50% taller (30px height) for better visual presence
+- **Enhanced Ground**: Made ground 50% taller (45px height) for better visual presence
 - **Expanded Background**: Sky background 50% larger to prevent edge gaps
 - **Improved Character Sizes**: All characters and enemies are larger for better visibility
 - **Stage 1 Spike Layout**: Three sets of 3 spikes each, spread strategically across the level
 
 ### Technical Improvements
-- **Asset Loading**: Updated to include new visual elements (tree, sun, clouds)
-- **Collision Detection**: Adjusted for taller ground platforms
+- **Asset Loading**: Updated to include all visual elements (16 total assets)
+- **Collision Detection**: Dual system - standard AABB for platforms, tight collision for enemies
 - **Rendering Optimization**: Enhanced background rendering with proper scaling
 - **Visual Polish**: Professional appearance with atmospheric elements
+- **Invulnerability Mechanics**: Timer-based system with visual feedback
 
 ## Game Features
 
 ### Core Mechanics
 - **Physics**: Gravity, jumping, collision detection
-- **Health System**: Damage tracking with visual feedback
+- **Health System**: Damage tracking with invulnerability frames and visual feedback
 - **Lives System**: Level restart on health depletion
 - **Progressive Difficulty**: Each stage increases in challenge
 - **Collectibles**: Bananas to collect for bonus points
+- **Invulnerability System**: 2-second protection with flashing effect after damage
 
 ### Visual Elements
 - **Menu System**: Start screen, game over, and victory screens
 - **UI Display**: Health hearts, lives counter, stage indicator
-- **Enemy AI**: Different movement patterns for each enemy type
+- **Enemy AI**: Different movement patterns for each enemy type (eagle drops eggs, snakes jump randomly)
 - **Platform Mechanics**: Ground platforms and floating platforms
 - **Atmospheric Elements**: Sun, clouds, and trees for enhanced visuals
-- **Enhanced Ground**: 50% taller ground platforms for better visual presence
+- **Enhanced Ground**: 50% taller ground platforms (45px height) for better visual presence
 - **Expanded Background**: 50% larger sky background to prevent edge gaps
+- **Stage-Specific Backgrounds**: Background layer for Stage 1, clean backgrounds for Stages 2-3
 
 ### Audio (Future Enhancement)
 - Background music for each stage
