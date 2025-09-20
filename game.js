@@ -154,20 +154,20 @@ class Game {
     
     setupStage1() {
         // Add three sets of 3 spikes each, spread across the map
-        // First set of 3 spikes (early in level) - closer together, 100% taller, on top of ground
-        this.spikes.push({ x: 150, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 170, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 190, y: this.height - 45 - 40, width: 40, height: 40 });
+        // First set of 3 spikes (early in level) - closer together, 100% taller, embedded in ground
+        this.spikes.push({ x: 150, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 170, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 190, y: this.height - 45 - 20, width: 40, height: 40 });
         
-        // Second set of 3 spikes (middle of level) - closer together, 100% taller, on top of ground
-        this.spikes.push({ x: 350, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 370, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 390, y: this.height - 45 - 40, width: 40, height: 40 });
+        // Second set of 3 spikes (middle of level) - closer together, 100% taller, embedded in ground
+        this.spikes.push({ x: 350, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 370, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 390, y: this.height - 45 - 20, width: 40, height: 40 });
         
-        // Third set of 3 spikes (near the end) - closer together, 100% taller, on top of ground
-        this.spikes.push({ x: 550, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 570, y: this.height - 45 - 40, width: 40, height: 40 });
-        this.spikes.push({ x: 590, y: this.height - 45 - 40, width: 40, height: 40 });
+        // Third set of 3 spikes (near the end) - closer together, 100% taller, embedded in ground
+        this.spikes.push({ x: 550, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 570, y: this.height - 45 - 20, width: 40, height: 40 });
+        this.spikes.push({ x: 590, y: this.height - 45 - 20, width: 40, height: 40 });
         
         // Add eagle baddie (keep large)
         this.baddies.push({
