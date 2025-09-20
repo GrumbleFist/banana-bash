@@ -133,13 +133,15 @@ class Game {
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
         
-        // Create ground platform (50% bigger - 45px height)
-        this.platforms.push({
-            x: 0,
-            y: this.height - 45,
-            width: this.width,
-            height: 45
-        });
+        // Create ground platform (50% bigger - 45px height) - not for stage 3 (lake scene)
+        if (stage !== 3) {
+            this.platforms.push({
+                x: 0,
+                y: this.height - 45,
+                width: this.width,
+                height: 45
+            });
+        }
         
         // Starting tree platform removed for easier banana collection
         
@@ -356,14 +358,14 @@ class Game {
             type: 'crocodile'
         });
         
-        // Add platforms above the front half of each crocodile
-        this.platforms.push({ x: 150, y: this.height - 120, width: 40, height: 15 });
-        this.platforms.push({ x: 350, y: this.height - 120, width: 40, height: 15 });
-        this.platforms.push({ x: 550, y: this.height - 120, width: 40, height: 15 });
+        // Add platforms above the front half of each crocodile (200% longer)
+        this.platforms.push({ x: 150, y: this.height - 120, width: 80, height: 15 });
+        this.platforms.push({ x: 350, y: this.height - 120, width: 80, height: 15 });
+        this.platforms.push({ x: 550, y: this.height - 120, width: 80, height: 15 });
         
         // Add boulders on the right side of each platform
         this.boulders.push({
-            x: 170,
+            x: 190,
             y: this.height - 140,
             width: 30,
             height: 30,
@@ -371,10 +373,10 @@ class Game {
             velocityY: 0,
             onPlatform: true,
             platformX: 150,
-            platformWidth: 40
+            platformWidth: 80
         });
         this.boulders.push({
-            x: 370,
+            x: 390,
             y: this.height - 140,
             width: 30,
             height: 30,
@@ -382,10 +384,10 @@ class Game {
             velocityY: 0,
             onPlatform: true,
             platformX: 350,
-            platformWidth: 40
+            platformWidth: 80
         });
         this.boulders.push({
-            x: 570,
+            x: 590,
             y: this.height - 140,
             width: 30,
             height: 30,
@@ -393,7 +395,7 @@ class Game {
             velocityY: 0,
             onPlatform: true,
             platformX: 550,
-            platformWidth: 40
+            platformWidth: 80
         });
         
         // Add eagle baddie (same as stage 1)
@@ -477,21 +479,24 @@ class Game {
             }
         }
         
-        // Check boulder collisions to prevent monkey from moving through them
+        // Check boulder collisions - allow pushing but prevent phasing through
         for (let boulder of this.boulders) {
             if (this.checkCollision(this.monkey, boulder)) {
-                // Push monkey back from boulder
-                if (this.monkey.velocityX > 0) { // Moving right
-                    this.monkey.x = boulder.x - this.monkey.width;
-                } else if (this.monkey.velocityX < 0) { // Moving left
-                    this.monkey.x = boulder.x + boulder.width;
+                // Only push monkey back if boulder can't be pushed
+                if (!boulder.onPlatform || this.monkey.velocityX === 0) {
+                    // Push monkey back from boulder
+                    if (this.monkey.velocityX > 0) { // Moving right
+                        this.monkey.x = boulder.x - this.monkey.width;
+                    } else if (this.monkey.velocityX < 0) { // Moving left
+                        this.monkey.x = boulder.x + boulder.width;
+                    }
+                    this.monkey.velocityX = 0;
                 }
-                this.monkey.velocityX = 0;
             }
         }
         
-        // Keep monkey above ground level
-        if (this.monkey.y > this.height - 45 - this.monkey.height) {
+        // Keep monkey above ground level (except stage 3 - no ground)
+        if (this.currentStage !== 3 && this.monkey.y > this.height - 45 - this.monkey.height) {
             this.monkey.y = this.height - 45 - this.monkey.height;
             this.monkey.velocityY = 0;
             this.monkey.onGround = true;
@@ -594,8 +599,8 @@ class Game {
                 }
             }
             
-            // Check if boulder hits ground
-            if (boulder.y > this.height - 45 - boulder.height) {
+            // Check if boulder hits ground (except stage 3 - no ground)
+            if (this.currentStage !== 3 && boulder.y > this.height - 45 - boulder.height) {
                 boulder.y = this.height - 45 - boulder.height;
                 boulder.velocityY = 0;
                 onPlatform = false;
