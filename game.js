@@ -133,13 +133,22 @@ class Game {
         this.monkey.velocityY = 0;
         this.monkey.onGround = false;
         
-        // Create ground platform (50% bigger - 45px height) - not for stage 3 (lake scene)
+        // Create ground platform (50% bigger - 45px height)
         if (stage !== 3) {
             this.platforms.push({
                 x: 0,
                 y: this.height - 45,
                 width: this.width,
                 height: 45
+            });
+        } else {
+            // Stage 3: invisible floor to prevent falling
+            this.platforms.push({
+                x: 0,
+                y: this.height - 10,
+                width: this.width,
+                height: 10,
+                invisible: true
             });
         }
         
@@ -329,12 +338,12 @@ class Game {
     setupStage3() {
         // Copy stage 1 layout but replace spikes with crocodiles, platforms, and boulders
         
-        // Add three crocodiles in the same positions as stage 1 spikes (200% bigger)
+        // Add three crocodiles in the same positions as stage 1 spikes (twice the size - 160x160px)
         this.baddies.push({
             x: 150,
             y: this.height - 45,
-            width: 80,
-            height: 80,
+            width: 160,
+            height: 160,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
@@ -342,8 +351,8 @@ class Game {
         this.baddies.push({
             x: 350,
             y: this.height - 45,
-            width: 80,
-            height: 80,
+            width: 160,
+            height: 160,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
@@ -351,8 +360,8 @@ class Game {
         this.baddies.push({
             x: 550,
             y: this.height - 45,
-            width: 80,
-            height: 80,
+            width: 160,
+            height: 160,
             velocityX: 0,
             velocityY: 0,
             type: 'crocodile'
@@ -495,8 +504,8 @@ class Game {
             }
         }
         
-        // Keep monkey above ground level (except stage 3 - no ground)
-        if (this.currentStage !== 3 && this.monkey.y > this.height - 45 - this.monkey.height) {
+        // Keep monkey above ground level
+        if (this.monkey.y > this.height - 45 - this.monkey.height) {
             this.monkey.y = this.height - 45 - this.monkey.height;
             this.monkey.velocityY = 0;
             this.monkey.onGround = true;
@@ -599,8 +608,8 @@ class Game {
                 }
             }
             
-            // Check if boulder hits ground (except stage 3 - no ground)
-            if (this.currentStage !== 3 && boulder.y > this.height - 45 - boulder.height) {
+            // Check if boulder hits ground
+            if (boulder.y > this.height - 45 - boulder.height) {
                 boulder.y = this.height - 45 - boulder.height;
                 boulder.velocityY = 0;
                 onPlatform = false;
@@ -851,6 +860,11 @@ class Game {
         
         // Draw platforms
         for (let platform of this.platforms) {
+            // Skip invisible platforms (like invisible floor)
+            if (platform.invisible) {
+                continue;
+            }
+            
             // Check if this is a ground platform (at the bottom of the screen)
             const isGroundPlatform = platform.y >= this.height - 45;
             
