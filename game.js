@@ -15,7 +15,7 @@ class Game {
         // Image assets
         this.images = {};
         this.imagesLoaded = 0;
-        this.totalImages = 18;
+        this.totalImages = 19;
         
         // Player
         this.monkey = {
@@ -61,7 +61,7 @@ class Game {
         const imageFiles = [
             'monkey', 'eagle', 'snake', 'crocodile', 'banana', 'egg', 
             'spike', 'tree', 'cave', 'platform', 'heart', 'boulder',
-            'background_sky', 'background_ground', 'background_layer', 'jungle_background', 'sun', 'clouds'
+            'background_sky', 'background_ground', 'background_layer', 'jungle_background', 'waterfall_background', 'sun', 'clouds'
         ];
         
         imageFiles.forEach(filename => {
@@ -816,6 +816,9 @@ class Game {
         } else if (this.currentStage === 2 && this.images.jungle_background) {
             // Draw jungle background for stage 2 covering full screen height
             this.ctx.drawImage(this.images.jungle_background, 0, 0, this.width, this.height);
+        } else if (this.currentStage === 3 && this.images.waterfall_background) {
+            // Draw waterfall background for stage 3 covering full screen height
+            this.ctx.drawImage(this.images.waterfall_background, 0, 0, this.width, this.height);
         }
         
         // Draw middle layer - sun and clouds
